@@ -1,7 +1,7 @@
 using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using System.Collections.Generic;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController_P_Oceans : NetworkBehaviour
@@ -33,6 +33,10 @@ public class PlayerController_P_Oceans : NetworkBehaviour
     private CharacterController characterController;
     private Vector3 velocity;
     private float verticalRotation = 0f;
+
+    public int gold = 100;
+    public List<string> inventory = new List<string>();
+    public bool frozen { get; private set; }
 
     private void Awake()
     {
@@ -87,8 +91,18 @@ public class PlayerController_P_Oceans : NetworkBehaviour
 
     private void Update()
     {
+        if (frozen)
+            return;
+
         HandleMovement();
         HandleRotation();
+    }
+
+    public void SetFrozen(bool value)
+    {
+        frozen = value;
+        Cursor.lockState = value ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = value;
     }
 
     private void HandleMovement()
