@@ -1,10 +1,11 @@
 
+using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
 
-public class PlayerCam : MonoBehaviour
+public class PlayerCam : NetworkBehaviour
 {
 
     [SerializeField] private  float sensX;
@@ -36,7 +37,9 @@ public class PlayerCam : MonoBehaviour
         sensY = _defaultSens;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    
+
+    protected override void OnSpawned()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -46,7 +49,12 @@ public class PlayerCam : MonoBehaviour
         PlayerInput playerInput = GetComponent<PlayerInput>();
         _playerInput =  new PlayerActions(playerInput);
 
-       
+    }
+
+    protected override void OnDespawned()
+    {
+
+        Cursor.lockState = CursorLockMode.None;
     }
 
     // Update is called once per frame
