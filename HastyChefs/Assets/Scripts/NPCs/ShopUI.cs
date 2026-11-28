@@ -17,7 +17,7 @@ public class ShopUI : MonoBehaviour
     [SerializeField] private Button closeButton;
 
     private Npc npc;
-    private PlayerController player;
+    private PlayerController_P_Oceans player;
     private bool open;
 
     private void Awake()
@@ -25,7 +25,7 @@ public class ShopUI : MonoBehaviour
         Instance = this;
     }
 
-    public void Open(Npc n, PlayerController p)
+    public void Open(Npc n, PlayerController_P_Oceans p)
     {
         npc = n;
         player = p;
