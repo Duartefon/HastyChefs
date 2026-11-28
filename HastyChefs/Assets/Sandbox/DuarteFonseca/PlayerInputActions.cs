@@ -128,7 +128,7 @@ namespace Sandbox.DuarteFonseca
                     ""name"": ""Interact"",
                     ""type"": ""Button"",
                     ""id"": ""6795ea17-df74-4a0b-ad1f-73e7485c2f1d"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": ""Hold"",
                     ""initialStateCheck"": false,
@@ -145,10 +145,20 @@ namespace Sandbox.DuarteFonseca
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""Tumble"",
+                    ""type"": ""Button"",
+                    ""id"": ""1338bbb7-8a42-4615-82fb-ddc326a25658"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""Jump"",
                     ""type"": ""Button"",
                     ""id"": ""14644edb-2504-46cc-af65-7631cd1928a6"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false,
@@ -540,6 +550,17 @@ namespace Sandbox.DuarteFonseca
                 },
                 {
                     ""name"": """",
+                    ""id"": ""57e2c54b-cf16-454f-bcc2-8f1cc25a4d38"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Tumble"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""852ce8dc-f906-44d4-bfdc-1faeb7c877af"",
                     ""path"": ""<Mouse>/delta"",
                     ""interactions"": """",
@@ -561,6 +582,7 @@ namespace Sandbox.DuarteFonseca
             m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
             m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
             m_Player_Crouch = m_Player.FindAction("Crouch", throwIfNotFound: true);
+            m_Player_Tumble = m_Player.FindAction("Tumble", throwIfNotFound: true);
             m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
             m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
             m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
@@ -650,6 +672,7 @@ namespace Sandbox.DuarteFonseca
         private readonly InputAction m_Player_Attack;
         private readonly InputAction m_Player_Interact;
         private readonly InputAction m_Player_Crouch;
+        private readonly InputAction m_Player_Tumble;
         private readonly InputAction m_Player_Jump;
         private readonly InputAction m_Player_Previous;
         private readonly InputAction m_Player_Next;
@@ -685,6 +708,10 @@ namespace Sandbox.DuarteFonseca
             /// Provides access to the underlying input action "Player/Crouch".
             /// </summary>
             public InputAction @Crouch => m_Wrapper.m_Player_Crouch;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Tumble".
+            /// </summary>
+            public InputAction @Tumble => m_Wrapper.m_Player_Tumble;
             /// <summary>
             /// Provides access to the underlying input action "Player/Jump".
             /// </summary>
@@ -742,6 +769,9 @@ namespace Sandbox.DuarteFonseca
                 @Crouch.started += instance.OnCrouch;
                 @Crouch.performed += instance.OnCrouch;
                 @Crouch.canceled += instance.OnCrouch;
+                @Tumble.started += instance.OnTumble;
+                @Tumble.performed += instance.OnTumble;
+                @Tumble.canceled += instance.OnTumble;
                 @Jump.started += instance.OnJump;
                 @Jump.performed += instance.OnJump;
                 @Jump.canceled += instance.OnJump;
@@ -780,6 +810,9 @@ namespace Sandbox.DuarteFonseca
                 @Crouch.started -= instance.OnCrouch;
                 @Crouch.performed -= instance.OnCrouch;
                 @Crouch.canceled -= instance.OnCrouch;
+                @Tumble.started -= instance.OnTumble;
+                @Tumble.performed -= instance.OnTumble;
+                @Tumble.canceled -= instance.OnTumble;
                 @Jump.started -= instance.OnJump;
                 @Jump.performed -= instance.OnJump;
                 @Jump.canceled -= instance.OnJump;
@@ -867,6 +900,13 @@ namespace Sandbox.DuarteFonseca
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnCrouch(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Tumble" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnTumble(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

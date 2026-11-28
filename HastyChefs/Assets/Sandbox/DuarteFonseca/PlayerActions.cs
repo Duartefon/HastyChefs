@@ -16,6 +16,8 @@ public readonly struct PlayerActions
     public readonly InputAction Sprint;
     public readonly InputAction Interact;
     public readonly InputAction Crouch;
+    public readonly InputAction Tumble;
+    
 
     public PlayerActions(PlayerInput playerInput)
     {
@@ -28,6 +30,7 @@ public readonly struct PlayerActions
         Sprint   = asset.FindAction(map.Sprint.id);
         Interact = asset.FindAction(map.Interact.id);
         Crouch = asset.FindAction(map.Crouch.id);
+        Tumble = asset.FindAction(map.Tumble.id);
     }
     
     
