@@ -1,8 +1,8 @@
     using System;
-    using System.Numerics;
+    using PurrNet;
+    using Unity.Cinemachine;
     using UnityEngine;
-    using UnityEngine.InputSystem;
-    using UnityEngine.UIElements;
+ 
     using Cursor = UnityEngine.Cursor;
     using Quaternion = UnityEngine.Quaternion;
     using Vector2 = UnityEngine.Vector2;
@@ -12,7 +12,7 @@
     {
         using UnityEngine.InputSystem;
         [RequireComponent(typeof(PlayerInput))]  
-        public class PlayerController : MonoBehaviour
+        public class PlayerController : NetworkBehaviour
         {
             
             [Header("Movement Settings")] //to move to a scriptable obj
@@ -35,6 +35,7 @@
 
             
             [Header("References")]
+            [SerializeField] private GameObject camerasPrefab;
             [SerializeField] private Camera playerCamera;
             [SerializeField] private LayerMask groundLayer;
             [SerializeField] private Transform cameraHolder;
@@ -68,6 +69,8 @@
             private CapsuleCollider _capsuleCollider;
 
             private ClockDelay _airBornTimer;
+
+            private SpringForce _levitationSpringForce;
             
             public bool IsCrouching { get; set; }
             //TODO:
@@ -83,6 +86,19 @@
             
             void Start()
             {
+
+
+            }
+            
+            protected override void OnSpawned()
+            {
+                
+                var camerasInstance  = Instantiate(camerasPrefab);
+                playerCamera = camerasInstance.GetComponentInChildren<Camera>();
+                CinemachineCamera cinemachineCamera =  camerasInstance.GetComponentInChildren<CinemachineCamera>();
+
+                cinemachineCamera.Follow = cameraHolder;
+                 
                 PlayerInput playerInput = GetComponent<PlayerInput>();
                 _rigidbody =  GetComponent<Rigidbody>();
                 _capsuleCollider = GetComponent<CapsuleCollider>();
@@ -94,6 +110,21 @@
 
                 _airBornTimer = new ClockDelay(Time.time / 1000);
                 _airBornTimer.WaitTime = 5;
+
+
+                _levitationSpringForce = new SpringForce(
+                    transform: transform, 
+                    rigidbody: _rigidbody, 
+                    hitLayerMask: groundLayer, 
+                    rayMaxDistance:6f,
+                    rideHeight: RideHeight
+                );
+            }
+
+            protected override void OnDespawned()
+            {
+
+    
             }
 
             // Update is called once per frame
@@ -119,7 +150,7 @@
                     else
                     {
                         cameraHolder.localRotation = Quaternion.identity;
-                }
+                    }
             }
 
 
@@ -172,10 +203,39 @@
             }
 
 
+            void returnToWalking()
+            {
+                
+                // 1. Get flat forward & right directions from where Cinemachine is currently looking
+                Vector3 flatForward = Vector3.ProjectOnPlane(playerCamera.transform.forward, Vector3.up).normalized;
+                if (flatForward.sqrMagnitude < 0.001f)
+                    flatForward = Vector3.forward;
+
+                Vector3 flatRight = Vector3.Cross(Vector3.left, flatForward).normalized;
+
+                Debug.Log("FlatRight: " + flatRight);
+                // 3. Tilt 90° forward around flatRight without adding Y-axis twist
+                Quaternion diveRotation = Quaternion.AngleAxis(-90f, flatRight) * Quaternion.identity; //it works, but I don't udernstand why the y axis is the right one
+                _rigidbody.MoveRotation(diveRotation);
+                
+            }
+
 
             public void HandleTumble()
             {
-              //  if (_isTumbling) return;
+         
+                    
+                if (_isTumbling)
+                {
+                    if (_playerInput.Sprint.WasCompletedThisFrame() )
+                    {
+                        _isTumbling = false;
+                        
+                        returnToWalking();
+                    return;
+                    }
+                    
+                }
 
                 if (_playerInput.SprintVector > 0 && _playerInput.Jump.WasPressedThisFrame() &&
                     _rigidbody.linearVelocity.magnitude > tumbleVelocityThreshold)
@@ -197,6 +257,8 @@
                     // 4. Launch forward along your look direction
                     _rigidbody.AddForce((flatForward + Vector3.up * 0.25f) * tumbleSpeed, ForceMode.Impulse);
                 }
+                
+            
             }
             private void UpdateTumbleOrientation()
             {
@@ -321,45 +383,7 @@
       
             private void HandleLevitation()
             {
-                Vector3 startPosition = transform.position + Vector3.down * 0.5f;
-                
-                bool rayDidHit = Physics.Raycast(startPosition, Vector3.down, out RaycastHit hit, 6f, groundLayer);
-                Debug.DrawRay(startPosition, Vector3.down, Color.red);
-
-                if (rayDidHit)
-                {
-                    Vector3 myVelocity = _rigidbody.linearVelocity;
-                    Vector3 rayDirection = transform.TransformDirection(Vector3.down);
-
-                    Vector3 otherVelocity = Vector3.zero;
-                    Rigidbody otherRigidbody = hit.rigidbody;
-
-                    if (otherRigidbody)
-                    {
-                        otherVelocity = otherRigidbody.linearVelocity;
-                    }
-
-                    //fazer o produto escalar entre a direção do raio (que sai dos pes do jogador) com o vetor de velocidad, esta a calcular o que?
-                    
-                    float myRayDirectionVelocty = Vector3.Dot(rayDirection, myVelocity);
-                    
-                    float otherDirectionVelocity = Vector3.Dot(rayDirection, otherVelocity);
-                    
-                    float relativeVelocity = myRayDirectionVelocty - otherDirectionVelocity;
-                    
-                    float springScaleForce = hit.distance - RideHeight;
-
-                    float springForce = (springScaleForce * RideSpringStrength) - (relativeVelocity * RideSpringDamper);
-                    
-                    _rigidbody.AddForce(rayDirection * springForce);
-                    
-
-                    
-
-
-
-                }
-                
+                _levitationSpringForce.ApplySpringForce();
             }
             
             

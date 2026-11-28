@@ -40,7 +40,7 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "6795ea17-df74-4a0b-ad1f-73e7485c2f1d",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false,
@@ -57,10 +57,20 @@
                     "priority": 0
                 },
                 {
+                    "name": "Tumble",
+                    "type": "Button",
+                    "id": "1338bbb7-8a42-4615-82fb-ddc326a25658",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Jump",
                     "type": "Button",
                     "id": "14644edb-2504-46cc-af65-7631cd1928a6",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -447,6 +457,17 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "57e2c54b-cf16-454f-bcc2-8f1cc25a4d38",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Tumble",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
