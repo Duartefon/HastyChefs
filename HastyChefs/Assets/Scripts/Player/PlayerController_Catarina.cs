@@ -1,6 +1,7 @@
 using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : NetworkBehaviour
@@ -21,6 +22,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference sprintAction;
+    [SerializeField] private InputActionReference interactAction;
 
     [Header("References")]
     [SerializeField] private Camera playerCamera;
@@ -28,6 +30,12 @@ public class PlayerController : NetworkBehaviour
     private CharacterController characterController;
     private Vector3 velocity;
     private float verticalRotation = 0f;
+
+    public int gold = 100;
+    public List<string> inventory = new List<string>();
+    public bool frozen { get; private set; }
+
+    public float interactRadius = 1.2f;
 
     private void Awake()
     {
@@ -47,16 +55,11 @@ public class PlayerController : NetworkBehaviour
             return;
         }
 
-        if (playerCamera == null)
-        {
-            Debug.LogError("PlayerController: playerCamera is not assigned.", this);
-            return;
-        }
-
         moveAction.action.Enable();
         lookAction.action.Enable();
         jumpAction.action.Enable();
         sprintAction.action.Enable();
+        interactAction.action.Enable();
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -74,6 +77,7 @@ public class PlayerController : NetworkBehaviour
         lookAction.action.Disable();
         jumpAction.action.Disable();
         sprintAction.action.Disable();
+        interactAction.action.Disable();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -81,8 +85,32 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
+        if (frozen)
+            return;
+
+        if (interactAction.action.WasPressedThisFrame())
+        {
+            TryInteract();
+        }
+
         HandleMovement();
         HandleRotation();
+    }
+
+    private void TryInteract()
+    {
+        foreach (var hit in Physics.OverlapSphere(transform.position, interactRadius))
+        {
+            var npc = hit.GetComponentInParent<Npc>();
+            if (npc != null) { npc.Interact(this); break; }
+        }
+    }
+
+    public void SetFrozen(bool value)
+    {
+        frozen = value;
+        Cursor.lockState = value ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = value;
     }
 
     private void HandleMovement()
@@ -121,12 +149,4 @@ public class PlayerController : NetworkBehaviour
     {
         return Physics.Raycast(transform.position + Vector3.up * 0.03f, Vector3.down, groundCheckDistance);
     }
-
-#if UNITY_EDITOR
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawRay(transform.position + Vector3.up * 0.03f, Vector3.down * groundCheckDistance);
-    }
-#endif
 }
