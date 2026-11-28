@@ -1,6 +1,8 @@
     using System;
     using PurrNet;
     using Unity.Cinemachine;
+    using Unity.VisualScripting;
+    using UnityEditor;
     using UnityEngine;
  
     using Cursor = UnityEngine.Cursor;
@@ -8,41 +10,29 @@
     using Vector2 = UnityEngine.Vector2;
     using Vector3 = UnityEngine.Vector3;
 
+
+    
+
     namespace Sandbox.DuarteFonseca
     {
         using UnityEngine.InputSystem;
         [RequireComponent(typeof(PlayerInput))]  
         public class PlayerController : NetworkBehaviour
         {
-            
-            [Header("Movement Settings")] //to move to a scriptable obj
-            [SerializeField] private float moveSpeed = 5f;
-            [SerializeField] private float sprintSpeed = 8f;
-            [SerializeField] private float jumpForce = 1f;
-            [SerializeField] private float gravity = -9.81f;
-            [SerializeField] private float groundCheckDistance = 0.2f;
-            
-            
-            [SerializeField] private float acceleration = 50f;
-
-            [SerializeField] private float tumbleVelocityThreshold = 4f;
-            [SerializeField] private float tumbleSpeed = 20f;
-            [Header("Height Settings")]
-            [SerializeField] private float standingEyeHeight = 1.6f;
-            [SerializeField] private float crouchingEyeHeight = 0.9f;
-            [SerializeField] private float crouchTransitionSpeed = 10f;
+            private PlayerControllerSettings _playerControllerSettings;
     
 
             
             [Header("References")]
-            [SerializeField] private GameObject camerasPrefab;
             [SerializeField] private Camera playerCamera;
+            [SerializeField] private GameObject camerasPrefab;
+            
             [SerializeField] private LayerMask groundLayer;
             [SerializeField] private Transform cameraHolder;
             [SerializeField] private Transform crouchPivot;
 
             
-            [Header("Settings")] //to move to a script obj
+            [Header("Settings")] 
             
             [SerializeField] private float heightOffset = 1.0f;
             private Vector3 groundHeight;
@@ -57,8 +47,7 @@
             [SerializeField] private AnimationCurve gravityCurve;
             [SerializeField] private GameObject playerModel;
             
-            [SerializeField] private float modelTurnSpeed = 5f;
-            [SerializeField] private float sensX = 5f;
+            
             
             private bool isGrounded = false;
             private bool _isTumbling;
@@ -91,8 +80,9 @@
             
             protected override void OnSpawned()
             {
-
+            
                 if (!isOwner) return;
+                _playerControllerSettings = new PlayerControllerSettings();       
                 
                 var camerasInstance  = Instantiate(camerasPrefab);
                 playerCamera = camerasInstance.GetComponentInChildren<Camera>();
@@ -153,20 +143,21 @@
 
                         cameraHolder.rotation = Quaternion.LookRotation(flatForward.normalized, Vector3.up);
                     }
-                    else
-                    {
-                        cameraHolder.localRotation = Quaternion.identity;
-                        horizontalRotation += _playerInput.LookVector.x * sensX;
+            }
+
+            private void RotateModel()
+            { 
+                
+                cameraHolder.localRotation = Quaternion.identity;
+                horizontalRotation += _playerInput.LookVector.x * _playerControllerSettings.SensX;
                         
-                                         // 2. Smoothly align the human 3D model's Y-rotation to match look direction
-                                         Quaternion targetBodyRotation = Quaternion.Euler(0f, horizontalRotation, 0f);
-                                         playerModel.transform.rotation = Quaternion.Slerp(
-                                             playerModel.transform.rotation,
-                                             targetBodyRotation,
-                                             modelTurnSpeed * Time.deltaTime);
-
-
-                    }
+                // 2. Smoothly align the human 3D model's Y-rotation to match look direction
+                Quaternion targetBodyRotation = Quaternion.Euler(0f, horizontalRotation, 0f);
+                playerModel.transform.rotation = Quaternion.Slerp(
+                    playerModel.transform.rotation,
+                    targetBodyRotation,
+                    _playerControllerSettings.ModelTurnSpeed * Time.deltaTime);
+                
             }
 
 
@@ -256,7 +247,7 @@
                 }
 
                 if (_playerInput.SprintVector > 0 && _playerInput.Tumble.triggered &&
-                    _rigidbody.linearVelocity.magnitude > tumbleVelocityThreshold)
+                    _rigidbody.linearVelocity.magnitude > _playerControllerSettings.TumbleVelocityThreshold)
                 {
                     _isTumbling = true;
 
@@ -273,7 +264,7 @@
                     _rigidbody.MoveRotation(diveRotation);
                     
                     // 4. Launch forward along your look direction
-                    _rigidbody.AddForce((flatForward + Vector3.up * 0.25f) * tumbleSpeed, ForceMode.Impulse);
+                    _rigidbody.AddForce((flatForward + Vector3.up * 0.25f) * _playerControllerSettings.TumbleSpeed, ForceMode.Impulse);
                 }
                 
             
@@ -328,9 +319,9 @@
                     _capsuleCollider.center = new Vector3();
                 }
                 
-                float targetY = IsCrouching ? crouchingEyeHeight : standingEyeHeight;
+                float targetY = IsCrouching ? _playerControllerSettings.CrouchingEyeHeight : _playerControllerSettings.StandingEyeHeight;
                 Vector3 currentPos = crouchPivot.localPosition;
-                currentPos.y = Mathf.Lerp(currentPos.y, targetY, crouchTransitionSpeed * Time.deltaTime);
+                currentPos.y = Mathf.Lerp(currentPos.y, targetY, _playerControllerSettings.CrouchTransitionSpeed * Time.deltaTime);
                 crouchPivot.localPosition = currentPos;
                 
             }
@@ -343,7 +334,7 @@
             {
                 Vector3 vel = _rigidbody.linearVelocity;
                 _rigidbody.linearVelocity = new Vector3(vel.x, 0f, vel.z);
-                _rigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                _rigidbody.AddForce(Vector3.up * _playerControllerSettings.JumpForce, ForceMode.Impulse);
             }
             }
 
@@ -369,10 +360,10 @@
             private void GroundMove(Vector3 wishDir)
             {
                 
-                var speed = _playerInput.SprintVector > 0 ? sprintSpeed : moveSpeed;
+                var speed = _playerInput.SprintVector > 0 ? _playerControllerSettings.SprintSpeed : _playerControllerSettings.MoveSpeed;
                 Vector3 currentHorizontal = new Vector3(_rigidbody.linearVelocity.x, 0f, _rigidbody.linearVelocity.z);
                 Vector3 targetHorizontal = wishDir * speed;
-                Vector3 velocityChange = Vector3.MoveTowards(currentHorizontal, targetHorizontal, acceleration * Time.fixedDeltaTime) - currentHorizontal;
+                Vector3 velocityChange = Vector3.MoveTowards(currentHorizontal, targetHorizontal, _playerControllerSettings.Acceleration * Time.fixedDeltaTime) - currentHorizontal;
     
                 
                 _rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
@@ -392,7 +383,7 @@
                 if (addSpeed <= 0f) return;
 
                 // 3. Calculate acceleration step and clamp it so we don't overshoot the cap
-                float accelSpeed = airAcceleration * moveSpeed * Time.fixedDeltaTime;
+                float accelSpeed = airAcceleration * _playerControllerSettings.MoveSpeed * Time.fixedDeltaTime;
                 if (accelSpeed > addSpeed)
                     accelSpeed = addSpeed;
 

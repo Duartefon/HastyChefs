@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6943562378249141788}
   - component: {fileID: 7357492397875234643}
-  - component: {fileID: 3408048475294787427}
+  - component: {fileID: 1680584827663665692}
   - component: {fileID: 2731078656215572833}
   - component: {fileID: 1462302462242566978}
   - component: {fileID: 1170826926881476077}
@@ -282,7 +282,7 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &3408048475294787427
+--- !u!114 &1680584827663665692
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -291,9 +291,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3035824918589820909}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d86478c4bacbee2fab4a86d2754fc87, type: 3}
+  m_Script: {fileID: 11500000, guid: 9ad7ab44fc6bf119a945274dba4ea8d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Sandbox.DuarteFonseca.PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   _networkRules: {fileID: 0}
   _visitiblityRules: {fileID: 0}
   _isSetup: 0
@@ -305,68 +305,12 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
-  moveSpeed: 7.25
-  sprintSpeed: 9.6
-  jumpForce: 10
-  gravity: -9.81
-  groundCheckDistance: 0.2
-  acceleration: 50
-  tumbleVelocityThreshold: 3
-  tumbleSpeed: 15
-  standingEyeHeight: 0.8
-  crouchingEyeHeight: 0
-  crouchTransitionSpeed: 8
   camerasPrefab: {fileID: 1129979719886897895, guid: 295e519b3061090cda2fcb95b3fb22b1, type: 3}
-  playerCamera: {fileID: 0}
   groundLayer:
     serializedVersion: 2
     m_Bits: 55
   cameraHolder: {fileID: 5053426509091375278}
   crouchPivot: {fileID: 6224089817969269876}
-  heightOffset: 1.25
-  RideHeight: 1.27
-  RideSpringDamper: 4.3
-  RideSpringStrength: 10
-  tumbleTurnSpeed: 8
-  radius: 0.55
-  gravityCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 17.091667
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.71577287
-      value: 17.091667
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1.6696316
-      value: 22
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  playerModel: {fileID: 5651283721381117646}
-  modelTurnSpeed: 30
-  sensX: 0.25
-  airAcceleration: 80
-  airMaxWishSpeed: 1.2
 --- !u!54 &2731078656215572833
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -444,7 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6d2477288a9d6e91a971b7a49924add, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RuntimeVariableGraph
-  targetScript: {fileID: 3408048475294787427}
+  targetScript: {fileID: 0}
   variableName: gravAccel
   graphRect:
     serializedVersion: 2
