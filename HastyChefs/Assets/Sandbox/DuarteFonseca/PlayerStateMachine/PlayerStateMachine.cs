@@ -45,6 +45,10 @@ public class PlayerStateMachine : StateMachineNetwork
         
         _currentState =  new PlayerGroundState(_context);
         
+        
+        gameObject.name = networkManager.localPlayer.id.ToString();
+        camerasPrefab.name = "CamerasOf " + networkManager.localPlayer.id.ToString();;
+    
 
     }
 
@@ -80,7 +84,7 @@ public class PlayerStateMachine : StateMachineNetwork
         playerCamera = camerasInstance.GetComponentInChildren<Camera>();
         CinemachineCamera cinemachineCamera =  camerasInstance.GetComponentInChildren<CinemachineCamera>();
         cinemachineCamera.Follow = cameraHolder;
-                 
+        cinemachineCamera.name = "CineCamOf " + networkManager.localPlayer.id.ToString();
         Cursor.lockState = CursorLockMode.Locked;
      
     }

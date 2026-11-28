@@ -21,7 +21,9 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
         {
             if(_currentState == null) return;
             if(!isOwner ) return;
-            
+
+
+           
             _currentState.Update();
         }
 
