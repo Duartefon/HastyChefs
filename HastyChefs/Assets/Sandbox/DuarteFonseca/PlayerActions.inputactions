@@ -470,6 +470,17 @@
                     "action": "Look",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "493fbc74-4c80-4a5d-a123-ab40de2a32b0",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Tumble",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }
