@@ -84,14 +84,12 @@
             [Tooltip("Low speed cap along the wish direction (classic Quake/CS uses ~1.0 to 1.5)")]
             [SerializeField] private float airMaxWishSpeed = 1.2f;
             
-            void Start()
-            {
-
-
-            }
+       
             
             protected override void OnSpawned()
             {
+
+                if (!isOwner) return;
                 
                 var camerasInstance  = Instantiate(camerasPrefab);
                 playerCamera = camerasInstance.GetComponentInChildren<Camera>();
@@ -130,11 +128,14 @@
             // Update is called once per frame
             void Update()
             {
+                if (!isOwner) return;
+                
                 groundHeight = Vector3.down * heightOffset; //debug only 
             }
 
             private void LateUpdate()
             {
+                if (!isOwner) return;
                 
                     if (_isTumbling)
                     {
@@ -156,6 +157,8 @@
 
             private void FixedUpdate()
             {
+                if (!isOwner) return;
+                
                 if(isGrounded)
                     HandleLevitation();
                 HandleMove();
