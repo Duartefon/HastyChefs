@@ -55,7 +55,11 @@
             // Start is called once before the first execution of Update after the MonoBehaviour is created
             [SerializeField] private float radius = 1.0f;
             [SerializeField] private AnimationCurve gravityCurve;
-
+            [SerializeField] private GameObject playerModel;
+            
+            [SerializeField] private float modelTurnSpeed = 5f;
+            [SerializeField] private float sensX = 5f;
+            
             private bool isGrounded = false;
             private bool _isTumbling;
 
@@ -71,7 +75,6 @@
             private ClockDelay _airBornTimer;
 
             private SpringForce _levitationSpringForce;
-            
             public bool IsCrouching { get; set; }
             //TODO:
             // Possibly turn this into a machine state
@@ -132,7 +135,7 @@
                 
                 groundHeight = Vector3.down * heightOffset; //debug only 
             }
-
+        //Needed cuz cinemachine is controlling cameras on update() 
             private void LateUpdate()
             {
                 if (!isOwner) return;
@@ -151,6 +154,17 @@
                     else
                     {
                         cameraHolder.localRotation = Quaternion.identity;
+
+                        horizontalRotation += _playerInput.LookVector.x * sensX;
+                        
+                                         // 2. Smoothly align the human 3D model's Y-rotation to match look direction
+                                         Quaternion targetBodyRotation = Quaternion.Euler(0f, horizontalRotation, 0f);
+                                         playerModel.transform.rotation = Quaternion.Slerp(
+                                             playerModel.transform.rotation,
+                                             targetBodyRotation,
+                                             modelTurnSpeed * Time.deltaTime);
+
+
                     }
             }
 
@@ -240,7 +254,7 @@
                     
                 }
 
-                if (_playerInput.SprintVector > 0 && _playerInput.Jump.WasPressedThisFrame() &&
+                if (_playerInput.SprintVector > 0 && _playerInput.Tumble.triggered &&
                     _rigidbody.linearVelocity.magnitude > tumbleVelocityThreshold)
                 {
                     _isTumbling = true;
@@ -278,6 +292,8 @@
                 );
 
                 _rigidbody.MoveRotation(smoothedRotation);
+                
+                
             }
             
             
@@ -389,7 +405,7 @@
                 _levitationSpringForce.ApplySpringForce();
             }
             
-            
+            //player debug, to leave
             private void OnDrawGizmos()
             {
                 Vector3 startPosition = transform.position + groundHeight;
