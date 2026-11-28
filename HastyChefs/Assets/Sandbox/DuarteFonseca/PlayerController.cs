@@ -135,6 +135,8 @@
                 
                 groundHeight = Vector3.down * heightOffset; //debug only 
             }
+            
+            
         //Needed cuz cinemachine is controlling cameras on update() 
             private void LateUpdate()
             {
@@ -154,7 +156,6 @@
                     else
                     {
                         cameraHolder.localRotation = Quaternion.identity;
-
                         horizontalRotation += _playerInput.LookVector.x * sensX;
                         
                                          // 2. Smoothly align the human 3D model's Y-rotation to match look direction
