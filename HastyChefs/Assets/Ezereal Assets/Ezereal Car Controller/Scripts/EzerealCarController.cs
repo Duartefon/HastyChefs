@@ -188,19 +188,12 @@ namespace Ezereal
             rearRightWheelCollider.motorTorque = 0;
         }
 
-        // void OnAccelerate(InputValue accelerationValue)
-        // {
-        //     currentAccelerationValue = accelerationValue.Get<float>();
-        //     //Debug.Log("Acceleration: " + currentAccelerationValue.ToString());
-        // }
-
         public void SetAcceleration(float v) => currentAccelerationValue = v;
 
         void Acceleration()
         {
             if (isStarted)
             {
-
                 float availablePower = horsePower * accelWeightFactor * enginePowerMultiplier;
 
                 if (currentGear == AutomaticGears.Drive)

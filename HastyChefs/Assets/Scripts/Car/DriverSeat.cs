@@ -48,6 +48,8 @@ public class DriverSeat : NetworkBehaviour, IInteractable, IInteractionPoint
         // Only the server simulates the van; clients just receive its transform.
         car.enabled = isServer;
         if (car.vehicleRB != null) car.vehicleRB.isKinematic = !isServer;
+
+        Debug.Log($"Van spawned. isServer={isServer}, isOwner={isOwner}");
     }
 
     void Update()

@@ -21,7 +21,7 @@ namespace Ezereal
         float[] baseSidewaysStiffness = new float[4];
         float defaultRearExtremumSlip, defaultRearExtremumValue;
 
-        void Start()
+        void Awake()
         {
             if (ezerealCarController != null)
             {
