@@ -32,8 +32,10 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
         //On start, if this class gets a null error, it will stop initializing correctly classes that 
         // inherit this one, therefore I have to guard clause the first update cycle against currentState
         // Update is called once per frame
-        void Update()
+        private void Update()
         {
+            
+            Debug.Log("ESTOU A SER CHAMADO NO STATE MACHINE NETWORK");
             if(CurrentState == null) return;
             if(!isOwner ) return;
 

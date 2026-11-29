@@ -6,12 +6,12 @@ public class DownedVisual : MonoBehaviour
 {
     [SerializeField] private Downed downed;
     [SerializeField] private Transform body;
-    [SerializeField] private Transform cameraTransform;
     [SerializeField] private Vector3 bodyDownedPosition = new Vector3(0f, 0.5f, -1.1f);
     [SerializeField] private Vector3 bodyDownedEuler = new Vector3(90f, 0f, 0f);
     [SerializeField] private float cameraDrop = 1.4f;
     [SerializeField] private float duration = 0.3f;
 
+     public Transform cameraTransform;
     private Vector3 bodyUpPosition, cameraUpPosition;
     private Quaternion bodyUpRotation;
 

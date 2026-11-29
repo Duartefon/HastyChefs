@@ -23,11 +23,13 @@ public class PlayerContext : IEntityContext
      public  PlayerControllerSettings ControllerSettings { get; set; }
      public Rigidbody Rigidbody { get; set; }
      public Camera Camera {get; set;}
+     public Downed Downed { get; set; }
+     public bool IsDowned => Downed.IsDowned;
+     
      
      
      
 
-    
     public PlayerContext(IState currentState, PlayerActions input, PlayerControllerSettings controllerSettings,
         Rigidbody rigidbody, Camera camera, LayerMask groundLayer)
     {
@@ -59,7 +61,6 @@ public class PlayerContext : IEntityContext
          
         Vector3 startPosition = transform.position + groundHeight; 
         var size = Physics.OverlapSphereNonAlloc(startPosition, radius: radius, groundColliders, GroundLayer);
-        Debug.Log($"GroundeColiders {groundColliders}, CollidersDetected: {size}");
         IsGrounded = size >= 1;
     }
 

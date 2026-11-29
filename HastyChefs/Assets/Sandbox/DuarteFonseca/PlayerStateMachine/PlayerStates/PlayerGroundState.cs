@@ -18,54 +18,71 @@ public class PlayerGroundState : State
     private bool _isCrouching = false;
     private Transform _crouchPivot;
     private Transform _cameraPivot;
+
+    private Stamina _stamina;
     
      
-     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot)
+     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot, Stamina stamina)
      {
 
-         ChangeState = changeState;
-         
-          Context =  playerContext;
-          _rigidbody = playerContext.Rigidbody;
-          _input = playerContext.Input;
+        ChangeState = changeState;
 
-          _capsuleCollider = capsuleCollider;
-          _crouchPivot = crouchPivot;
-          _cameraPivot = cameraPivot;
-          
-          
-          _levitationSpringForce = new SpringForce(
-              transform: _rigidbody.transform, 
-              rigidbody: _rigidbody, 
-              hitLayerMask: Context.GroundLayer, 
-              rayMaxDistance:6f
-          );
-          
+        Context =  playerContext;
+        _rigidbody = playerContext.Rigidbody;
+        _input = playerContext.Input;
+
+        _capsuleCollider = capsuleCollider;
+        _crouchPivot = crouchPivot;
+        _cameraPivot = cameraPivot;
+
+        _stamina = stamina;
+
+
+        _levitationSpringForce = new SpringForce(
+          transform: _rigidbody.transform, 
+          rigidbody: _rigidbody, 
+          hitLayerMask: Context.GroundLayer, 
+          rayMaxDistance:6f
+        );
+
           
      }
 
-     
+
+     public override void Update()
+     {
+         
+         Debug.Log("ESTOU A SER CHAMADO?");
+        if(Context.IsDowned)
+            ChangeState(PlayerStates.Downed);
+     }
+
+
      public override void PhysicsUpdate(){
+
+         if (Context.IsDowned)
+         {
+            ChangeState(PlayerStates.Downed);
+            return;
          
-         
-         
-          Debug.Log("AM I GROunded?" + Context.IsGrounded);
-          Context.HandleGroundCheck();
+             
+         }
+         Context.HandleGroundCheck();
           
           
           
          
           
-          HandleMove();
-          if(Context.IsGrounded)
+        HandleMove();
+        if(Context.IsGrounded)
             HandleLevitation();
-          HandleJump();
-            HandleCrouch();
-           HandleTumble();
-            UpdateTumbleOrientation();
-          
+        HandleJump();
+        HandleCrouch();
+        HandleTumble();
+        UpdateTumbleOrientation();
+
           var gravAccel = Context.IsGrounded ? 0.0f : Context.ControllerSettings.Gravity; 
-        _rigidbody.AddForce(Vector3.down * gravAccel, ForceMode.Acceleration);
+      //  _rigidbody.AddForce(Vector3.down * gravAccel, ForceMode.Acceleration);
           
      }
      
@@ -98,7 +115,7 @@ public class PlayerGroundState : State
              if (isGrounded)
                 GroundMove(wishDir);
             
-            else 
+            else if(!Context.IsDowned)
                  ChangeState.Invoke(PlayerStates.Air);
         }
      
@@ -116,9 +133,12 @@ public class PlayerGroundState : State
         private void GroundMove(Vector3 wishDir)
         {
             var sprintSpeed = Context.ControllerSettings.SprintSpeed;
-            var moveSpeed = Context.ControllerSettings.MoveSpeed; 
-            var speed = _input.SprintHeld? sprintSpeed : moveSpeed;
+            var moveSpeed = Context.ControllerSettings.MoveSpeed;
+            var isSprinting = _input.SprintHeld && _stamina.CanSprint;
+            var speed =  isSprinting ? sprintSpeed : moveSpeed;
+            _stamina.Tick(isSprinting, Time.deltaTime);
             var acceleration = Context.ControllerSettings.Acceleration;
+            
             
             Vector3 currentHorizontal = new Vector3(_rigidbody.linearVelocity.x, 0f, _rigidbody.linearVelocity.z);
             Vector3 targetHorizontal = wishDir * speed;

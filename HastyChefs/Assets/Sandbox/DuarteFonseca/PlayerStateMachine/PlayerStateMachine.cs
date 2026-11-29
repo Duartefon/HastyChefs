@@ -10,9 +10,13 @@ using UnityEngine.Serialization;
 
 public enum PlayerStates
 {
+    Downed,
     Ground,
     Air
 }
+
+[RequireComponent(typeof(Stamina), typeof(Health), typeof(Downed) )]
+[RequireComponent(typeof(PlayerHUD), typeof(PlayerInteractor))]
 public class PlayerStateMachine : StateMachineNetwork
 {
     
@@ -23,6 +27,10 @@ public class PlayerStateMachine : StateMachineNetwork
     [SerializeField] private LayerMask groundLayer;
     [FormerlySerializedAs("cameraHolder")] [SerializeField] private Transform cameraPivot;
     [SerializeField] private Transform crouchPivot;
+    
+    [SerializeField] private Stamina stamina;
+    [SerializeField] private Downed downed;
+    [SerializeField] private DownedVisual _downedVisual;
     
     private Camera playerCamera;
     private PlayerContext  _context;
@@ -49,11 +57,24 @@ public class PlayerStateMachine : StateMachineNetwork
            InitializeContext();
         SetupInput();
         
+        GetComponent<PlayerInteractor>().Camera = Context.Camera;
+       
+        
+        
         
         
         _states = new Dictionary<PlayerStates, IState>
         {
-            { PlayerStates.Ground, new PlayerGroundState(_context, _changeState, capsuleCollider: GetComponent<CapsuleCollider>(), cameraPivot: cameraPivot, crouchPivot: crouchPivot) },
+            { PlayerStates.Downed, new PlayerDownState(_context, _changeState) },
+            
+            { PlayerStates.Ground, new PlayerGroundState(
+                 _context, 
+                _changeState, 
+                capsuleCollider: GetComponent<CapsuleCollider>(),
+                cameraPivot: cameraPivot, 
+                crouchPivot: crouchPivot,
+                stamina:  stamina) },
+            
             { PlayerStates.Air, new PlayerAirState(_context, _changeState) },
         };
 
@@ -66,6 +87,12 @@ public class PlayerStateMachine : StateMachineNetwork
         
     
 
+    }
+
+    protected override void OnDespawned(bool asServer)
+    {
+        base.OnDespawned(asServer);
+        Cursor.lockState = CursorLockMode.None;
     }
 
     private void OnChangeState(PlayerStates newState)
@@ -93,6 +120,9 @@ public class PlayerStateMachine : StateMachineNetwork
             );
    
         Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
+        
+        _context.Downed = downed;
+        _downedVisual.cameraTransform = cameraPivot;
 
     }
 
@@ -112,7 +142,7 @@ public class PlayerStateMachine : StateMachineNetwork
         cinemachineCamera.Follow = cameraPivot;
         cinemachineCamera.name = "CineCamOf " + networkManager.localPlayer.id.ToString();
         Cursor.lockState = CursorLockMode.Locked;
-     
+        
     }
 
     private void SetupInput()
@@ -126,7 +156,7 @@ public class PlayerStateMachine : StateMachineNetwork
 
     private void Update()
     {
-        Debug.Log($"CurrentState: {CurrentState}, IsGrounded: {_context.IsGrounded} ");
+        
         #if UNITY_EDITOR
         if(_context != null ) 
             Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
@@ -136,7 +166,7 @@ public class PlayerStateMachine : StateMachineNetwork
 
     private void OnDrawGizmos()
     {
-
+        if(Context == null ) return;
        Context.DrawGizmos();
     }
 

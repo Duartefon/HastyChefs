@@ -4,8 +4,8 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
     {
         public void OnSpawned();
         public void OnDespawned();
-    
-        public void Update(){}
+
+        public void Update();
 
         public void PhysicsUpdate();
 

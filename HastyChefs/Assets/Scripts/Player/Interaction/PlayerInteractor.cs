@@ -82,4 +82,10 @@ public class PlayerInteractor : NetworkBehaviour
 
         interactable.ServerInteract(this);
     }
+
+    public Camera Camera
+    {
+        get => cam;
+        set => cam = value;
+    }
 }
