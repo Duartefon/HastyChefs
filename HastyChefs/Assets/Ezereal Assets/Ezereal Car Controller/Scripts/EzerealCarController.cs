@@ -149,7 +149,7 @@ namespace Ezereal
             }
         }
 
-        void OnStartCar()
+        public void ToggleEngine()
         {
             if (isStarted)
             {
@@ -188,11 +188,13 @@ namespace Ezereal
             rearRightWheelCollider.motorTorque = 0;
         }
 
-        void OnAccelerate(InputValue accelerationValue)
-        {
-            currentAccelerationValue = accelerationValue.Get<float>();
-            //Debug.Log("Acceleration: " + currentAccelerationValue.ToString());
-        }
+        // void OnAccelerate(InputValue accelerationValue)
+        // {
+        //     currentAccelerationValue = accelerationValue.Get<float>();
+        //     //Debug.Log("Acceleration: " + currentAccelerationValue.ToString());
+        // }
+
+        public void SetAcceleration(float v) => currentAccelerationValue = v;
 
         void Acceleration()
         {
@@ -279,10 +281,27 @@ namespace Ezereal
             }
         }
 
-        void OnBrake(InputValue brakeValue)
-        {
-            currentBrakeValue = brakeValue.Get<float>();
-            //Debug.Log("Brake:" + currentBrakeValue.ToString());
+        // void OnBrake(InputValue brakeValue)
+        // {
+        //     currentBrakeValue = brakeValue.Get<float>();
+        //     //Debug.Log("Brake:" + currentBrakeValue.ToString());
+
+        //     if (isStarted && ezerealLightController != null)
+        //     {
+        //         if (currentBrakeValue > 0)
+        //         {
+        //             ezerealLightController.BrakeLightsOn();
+        //         }
+        //         else
+        //         {
+        //             ezerealLightController.BrakeLightsOff();
+        //         }
+        //     }
+        // }
+
+        public void SetBrake(float v) 
+        { 
+            currentBrakeValue = v;
 
             if (isStarted && ezerealLightController != null)
             {
@@ -294,7 +313,7 @@ namespace Ezereal
                 {
                     ezerealLightController.BrakeLightsOff();
                 }
-            }
+            } 
         }
 
         void Braking()
@@ -311,9 +330,9 @@ namespace Ezereal
             }
         }
 
-        void OnHandbrake(InputValue handbrakeValue)
-        {
-            currentHandbrakeValue = handbrakeValue.Get<float>();
+        public void SetHandbrake(float v) 
+        { 
+            currentHandbrakeValue = v;
 
             if (isStarted)
             {
@@ -344,6 +363,39 @@ namespace Ezereal
             }
         }
 
+        // void OnHandbrake(InputValue handbrakeValue)
+        // {
+        //     currentHandbrakeValue = handbrakeValue.Get<float>();
+
+        //     if (isStarted)
+        //     {
+        //         if (currentHandbrakeValue > 0)
+        //         {
+        //             if (ezerealWheelFrictionController != null)
+        //             {
+        //                 ezerealWheelFrictionController.StartDrifting(currentHandbrakeValue);
+        //             }
+
+        //             if (ezerealLightController != null)
+        //             {
+        //                 ezerealLightController.HandbrakeLightOn();
+        //             }
+        //         }
+        //         else
+        //         {
+        //             if (ezerealWheelFrictionController != null)
+        //             {
+        //                 ezerealWheelFrictionController.StopDrifting();
+        //             }
+
+        //             if (ezerealLightController != null)
+        //             {
+        //                 ezerealLightController.HandbrakeLightOff();
+        //             }
+        //         }
+        //     }
+        // }
+
         void Handbraking()
         {
             if (currentHandbrakeValue > 0f)
@@ -362,10 +414,12 @@ namespace Ezereal
             }
         }
 
-        void OnSteer(InputValue turnValue)
-        {
-            targetSteerAngle = turnValue.Get<float>() * maxSteerAngle;
-        }
+        // void OnSteer(InputValue turnValue)
+        // {
+        //     targetSteerAngle = turnValue.Get<float>() * maxSteerAngle;
+        // }
+
+        public void SetSteer(float v) => targetSteerAngle = v * maxSteerAngle;
 
         void Steering()
         {
@@ -398,7 +452,7 @@ namespace Ezereal
             }
         }
 
-        void OnDownShift()
+        public void ShiftDown()
         {
             switch (currentGear)
             {
@@ -422,7 +476,7 @@ namespace Ezereal
             }
         }
 
-        void OnUpShift()
+        public void ShiftUp()
         {
             switch (currentGear)
             {

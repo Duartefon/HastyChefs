@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4497057249909547213}
   - component: {fileID: 4889167265785821569}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Right Back Wheel Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,7 +64,7 @@ GameObject:
   - component: {fileID: 8087006153133659707}
   - component: {fileID: 8670158982036269256}
   - component: {fileID: 8681454724400560105}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Left High Beam Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2011161217368231666}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Lights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 4892950349455343679}
   - component: {fileID: 5033367523421701951}
   - component: {fileID: 4653410825703388520}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343,7 +343,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2443399412854244014}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Camera Points
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -376,7 +376,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3721595375829860320}
   - component: {fileID: 5646176738033914504}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Engine Sound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506,7 +506,7 @@ GameObject:
   - component: {fileID: 5105352848680881292}
   - component: {fileID: 8167009571759912310}
   - component: {fileID: 6448538004508146665}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -597,7 +597,7 @@ GameObject:
   - component: {fileID: 4875955743240704011}
   - component: {fileID: 4050974250262551695}
   - component: {fileID: 641628044967968593}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -676,6 +676,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &697439789016182452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4273289592707046099}
+  m_Layer: 3
+  m_Name: DriverSeat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4273289592707046099
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697439789016182452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.421, y: -1.87, z: -0.114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7666245262582921323}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &725948985008943082
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,7 +719,7 @@ GameObject:
   - component: {fileID: 7925830831651289932}
   - component: {fileID: 876664340845484038}
   - component: {fileID: 2563566122778079595}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -806,7 +837,7 @@ GameObject:
   - component: {fileID: 983647840703205977}
   - component: {fileID: 1813519745352669176}
   - component: {fileID: 3389862781234154143}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left Mirror
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -897,7 +928,7 @@ GameObject:
   - component: {fileID: 3374598086080191689}
   - component: {fileID: 6244930152582854059}
   - component: {fileID: 8563310049683772569}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light Turn Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -987,7 +1018,7 @@ GameObject:
   - component: {fileID: 1683863545243058709}
   - component: {fileID: 1011903598070809721}
   - component: {fileID: 7534483414283737680}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Handbrake Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1077,7 +1108,7 @@ GameObject:
   - component: {fileID: 6218662043124419338}
   - component: {fileID: 1879257082846861931}
   - component: {fileID: 1137792234055016554}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left Window
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1167,7 +1198,7 @@ GameObject:
   - component: {fileID: 888819832122153101}
   - component: {fileID: 8133517561832740547}
   - component: {fileID: 3945810850666681013}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1257,7 +1288,7 @@ GameObject:
   - component: {fileID: 7389361003846797207}
   - component: {fileID: 8150525144443144309}
   - component: {fileID: 8872572912151806914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Brake Roof Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1348,7 +1379,7 @@ GameObject:
   - component: {fileID: 8815942783761879884}
   - component: {fileID: 4096107638888708711}
   - component: {fileID: 4032213247061551316}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Debug
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1436,7 +1467,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7936453154839787327}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Doors
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1472,7 +1503,7 @@ GameObject:
   - component: {fileID: 8148812584001015434}
   - component: {fileID: 7301534120843566014}
   - component: {fileID: 5097219898704091518}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rear Right Wheel Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1656,7 +1687,7 @@ GameObject:
   - component: {fileID: 8759391616254398820}
   - component: {fileID: 5027646422212126803}
   - component: {fileID: 675373013905269651}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Headlight High Beam Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1746,7 +1777,7 @@ GameObject:
   - component: {fileID: 318376001454825879}
   - component: {fileID: 7223050563441275024}
   - component: {fileID: 641721283919132489}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Accelerator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1836,7 +1867,7 @@ GameObject:
   - component: {fileID: 306257104729683215}
   - component: {fileID: 2175242885285741251}
   - component: {fileID: 1277512639228419983}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Brake Roof
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1924,7 +1955,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3732759490693539507}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Meshes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1968,7 +1999,7 @@ GameObject:
   - component: {fileID: 8927692965520368521}
   - component: {fileID: 3430521655025509576}
   - component: {fileID: 6191635746339405559}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body Trunk Hatch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2081,7 +2112,7 @@ GameObject:
   - component: {fileID: 6613438873143075462}
   - component: {fileID: 7917055040431235866}
   - component: {fileID: 1009662608596450911}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Side Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2172,7 +2203,7 @@ GameObject:
   - component: {fileID: 163864637485557209}
   - component: {fileID: 1366980294450293151}
   - component: {fileID: 7101657288534813640}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front Left Wheel Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2356,7 +2387,7 @@ GameObject:
   - component: {fileID: 1758031591678888946}
   - component: {fileID: 6531406978784816653}
   - component: {fileID: 7163329563956487437}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Mesh Front Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2450,7 +2481,7 @@ GameObject:
   - component: {fileID: 4564780491122737389}
   - component: {fileID: 3031085060498521640}
   - component: {fileID: 7994006848973642171}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cockpit Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2465,8 +2496,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920492357214142347}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000027823788, y: -0.000000024473861, z: 0.0000000025938993, w: 1}
-  m_LocalPosition: {x: -0.45, y: -4.3305874, z: 14.475755}
+  m_LocalRotation: {x: 0.008826472, y: -0.9490071, z: 0.02667638, w: 0.31400004}
+  m_LocalPosition: {x: -0.4499998, y: -4.3305874, z: 14.475755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2549,7 +2580,7 @@ MonoBehaviour:
   ReferenceFrame: 2
   RecenterTarget: 0
   PanAxis:
-    Value: 0
+    Value: -143.38411
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -2559,7 +2590,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   TiltAxis:
-    Value: 0
+    Value: 3.2202954
     Center: 0
     Range: {x: -70, y: 70}
     Wrap: 0
@@ -2603,7 +2634,7 @@ MonoBehaviour:
         InputAction: {fileID: 2665944532482622193, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
         Gain: -5
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: -0
       Driver:
         AccelTime: 0.2
         DecelTime: 0.2
@@ -2618,7 +2649,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 922023268924887817}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body Colliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2657,7 +2688,7 @@ GameObject:
   - component: {fileID: 2924987538571672079}
   - component: {fileID: 4288817356239265851}
   - component: {fileID: 327843898301234325}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Brake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2745,7 +2776,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4399909159014799833}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arches
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2780,7 +2811,7 @@ GameObject:
   - component: {fileID: 6957018526577045757}
   - component: {fileID: 7249575755065432171}
   - component: {fileID: 5053289656582495306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Placeholder Front Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2870,7 +2901,7 @@ GameObject:
   - component: {fileID: 1606881799038897835}
   - component: {fileID: 3689619075994622528}
   - component: {fileID: 4450997394425965513}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Side Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2960,7 +2991,7 @@ GameObject:
   - component: {fileID: 289052370201620901}
   - component: {fileID: 8576475739957656996}
   - component: {fileID: 4837739029028068571}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3037,7 +3068,7 @@ GameObject:
   - component: {fileID: 5462821185808125382}
   - component: {fileID: 1352250864031435371}
   - component: {fileID: 4072034202902020899}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3053,7 +3084,7 @@ Transform:
   m_GameObject: {fileID: 2305453469524639500}
   serializedVersion: 2
   m_LocalRotation: {x: 0.084719226, y: 0.12404019, z: -0.010629802, w: 0.98859686}
-  m_LocalPosition: {x: -1.42, y: -5.170587, z: 14.805755}
+  m_LocalPosition: {x: -1.4200001, y: -5.170587, z: 14.805755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3145,7 +3176,7 @@ GameObject:
   - component: {fileID: 7043639784734707621}
   - component: {fileID: 5671100681519049915}
   - component: {fileID: 468992078055231581}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3244,7 +3275,7 @@ GameObject:
   - component: {fileID: 7772009771370447036}
   - component: {fileID: 8571990315570905297}
   - component: {fileID: 2815124990998565501}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3335,7 +3366,7 @@ GameObject:
   - component: {fileID: 6855617534719913773}
   - component: {fileID: 2829012010068934284}
   - component: {fileID: 5367465449169915142}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Debug
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3425,7 +3456,7 @@ GameObject:
   - component: {fileID: 2672306762100738303}
   - component: {fileID: 2800203382223691296}
   - component: {fileID: 5932259639698538611}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Lever Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3504,6 +3535,39 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2645789806931253043
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7666245262582921323}
+  m_Layer: 3
+  m_Name: InteractPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7666245262582921323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2645789806931253043}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.8790302, y: 1.44534, z: 0.20252}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4273289592707046099}
+  - {fileID: 946013750981390281}
+  m_Father: {fileID: 2190837854687154432}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2704453379113076820
 GameObject:
   m_ObjectHideFlags: 0
@@ -3514,7 +3578,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2190837854687154432}
   - component: {fileID: 4451795180840118949}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Electric Truck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3534,6 +3598,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7666245262582921323}
   - {fileID: 8802345786186525561}
   - {fileID: 922023268924887817}
   - {fileID: 3732759490693539507}
@@ -3582,7 +3647,7 @@ GameObject:
   - component: {fileID: 8302342867334061605}
   - component: {fileID: 1734616098212812155}
   - component: {fileID: 7933900837833018326}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bumper Rear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3672,7 +3737,7 @@ GameObject:
   - component: {fileID: 4609204953476376415}
   - component: {fileID: 1528985861540255995}
   - component: {fileID: 4700020500151193625}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Current Gear (TMP) - Dashboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3851,7 +3916,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8487803082624264600}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3889,7 +3954,7 @@ GameObject:
   - component: {fileID: 771508146646250625}
   - component: {fileID: 5556072768363184125}
   - component: {fileID: 8471101702874172241}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light Turn Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3978,7 +4043,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7253166629556715395}
   - component: {fileID: 3935169504640911217}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Left Back Wheel Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4035,7 +4100,7 @@ GameObject:
   - component: {fileID: 7067308978938806489}
   - component: {fileID: 3486155546111584433}
   - component: {fileID: 7992369418469661160}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Close Free Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4050,8 +4115,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3151794262272190415}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0995649, y: -0.000000006051371, z: 6.0551286e-10, w: 0.9950311}
-  m_LocalPosition: {x: 0, y: -3.0506816, z: 7.677422}
+  m_LocalRotation: {x: -0.10146424, y: 0.67018676, z: 0.09324165, w: 0.7292878}
+  m_LocalPosition: {x: -6.8225, y: -6.333376, z: 13.728485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4134,7 +4199,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 0
+    Value: 85.163574
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -4144,7 +4209,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 17.5
+    Value: -9.882272
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -4244,7 +4309,7 @@ MonoBehaviour:
         InputAction: {fileID: 2665944532482622193, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
         Gain: -20
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: -0
       Driver:
         AccelTime: 0.2
         DecelTime: 0.2
@@ -4272,7 +4337,7 @@ GameObject:
   - component: {fileID: 6057155624293694636}
   - component: {fileID: 2645753893984835113}
   - component: {fileID: 4072638209918098687}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Controls (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4407,7 +4472,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2656304824606788827}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arches
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4444,7 +4509,7 @@ GameObject:
   - component: {fileID: 7559732314963155794}
   - component: {fileID: 3124681405264023301}
   - component: {fileID: 7622848872864971721}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light High Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4533,7 +4598,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8653545342143635817}
   - component: {fileID: 427068076809616472}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4588,7 +4653,7 @@ GameObject:
   - component: {fileID: 8821876115826861461}
   - component: {fileID: 7933255784746488559}
   - component: {fileID: 3789513090975409502}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front Right Wheel Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4773,7 +4838,7 @@ GameObject:
   - component: {fileID: 2803047810577732481}
   - component: {fileID: 8106767755420418829}
   - component: {fileID: 7455189133079302256}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rear Left Wheel Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4957,7 +5022,7 @@ GameObject:
   - component: {fileID: 8427409577761384768}
   - component: {fileID: 6915068458620631722}
   - component: {fileID: 8418463589764245755}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5052,7 +5117,7 @@ GameObject:
   - component: {fileID: 9142275550821158628}
   - component: {fileID: 6478941567011576312}
   - component: {fileID: 4574420890156972725}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ezereal Car Controller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5081,7 +5146,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3835641064645789074}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -5306,7 +5371,7 @@ GameObject:
   - component: {fileID: 2742439729512983808}
   - component: {fileID: 4915440276440775767}
   - component: {fileID: 4135587510949529327}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left Hinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5397,7 +5462,7 @@ GameObject:
   - component: {fileID: 6219262280773910450}
   - component: {fileID: 1962953387558029110}
   - component: {fileID: 2051518111596230344}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body Hood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5509,7 +5574,7 @@ GameObject:
   - component: {fileID: 3682488005865082273}
   - component: {fileID: 5078378526094587334}
   - component: {fileID: 1671707082351238009}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Right High Beam Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5636,7 +5701,7 @@ GameObject:
   - component: {fileID: 6823950370600897562}
   - component: {fileID: 3767078487635028003}
   - component: {fileID: 4189671073685002214}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Seat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5727,7 +5792,7 @@ GameObject:
   - component: {fileID: 7429911310866732980}
   - component: {fileID: 896543589013335669}
   - component: {fileID: 6995622446045395437}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Placeholder Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5817,7 +5882,7 @@ GameObject:
   - component: {fileID: 6429824171659082887}
   - component: {fileID: 2509569460185342153}
   - component: {fileID: 3937524925999314393}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5905,7 +5970,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6081138992133660442}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheels
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5949,7 +6014,7 @@ GameObject:
   - component: {fileID: 8228802776441168788}
   - component: {fileID: 5935899640368536728}
   - component: {fileID: 646604559541742435}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Far Free Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5964,8 +6029,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4589431982455042037}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.11593061, y: -0.0000000041955643, z: 4.8969595e-10, w: 0.99325734}
-  m_LocalPosition: {x: 0, y: -2.133529, z: 4.768585}
+  m_LocalRotation: {x: -0.09008149, y: 0.67155904, z: 0.082781345, w: 0.73078114}
+  m_LocalPosition: {x: -9.816548, y: -6.8568296, z: 13.47515}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6048,7 +6113,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 0
+    Value: 85.163574
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -6058,7 +6123,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 17.5
+    Value: -9.882272
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -6158,7 +6223,7 @@ MonoBehaviour:
         InputAction: {fileID: 2665944532482622193, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
         Gain: -20
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: -0
       Driver:
         AccelTime: 0.2
         DecelTime: 0.2
@@ -6186,7 +6251,7 @@ GameObject:
   - component: {fileID: 8065963865579418777}
   - component: {fileID: 2164174768900000141}
   - component: {fileID: 234592148700497693}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Dashboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6277,7 +6342,7 @@ GameObject:
   - component: {fileID: 5587852219827915233}
   - component: {fileID: 1124649192759608643}
   - component: {fileID: 4806434530774490251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6353,7 +6418,7 @@ GameObject:
   - component: {fileID: 2920340006552389840}
   - component: {fileID: 560675766256127118}
   - component: {fileID: 1784953014052096719}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Locked Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6368,8 +6433,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4757804700163557459}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.049948644, y: 0.0000000011684349, z: -5.84348e-11, w: 0.9987518}
-  m_LocalPosition: {x: -0.000000013581772, y: -3.2527952, z: 8.501059}
+  m_LocalRotation: {x: 0.049955606, y: -0, z: -0, w: 0.99875146}
+  m_LocalPosition: {x: 0, y: -3.2527146, z: 8.501091}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6489,7 +6554,7 @@ GameObject:
   - component: {fileID: 8555642888644367360}
   - component: {fileID: 968373341222622131}
   - component: {fileID: 9144456089397307157}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bumper Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6579,7 +6644,7 @@ GameObject:
   - component: {fileID: 8293736079751258473}
   - component: {fileID: 6503852187016983757}
   - component: {fileID: 6287928314532018068}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arch Front Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6669,7 +6734,7 @@ GameObject:
   - component: {fileID: 2459945231595278050}
   - component: {fileID: 1862241871397353024}
   - component: {fileID: 3980301274539398896}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Splitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6759,7 +6824,7 @@ GameObject:
   - component: {fileID: 8089102525981962028}
   - component: {fileID: 3777056602158557867}
   - component: {fileID: 3317874837324368055}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Handbrake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6851,7 +6916,7 @@ GameObject:
   - component: {fileID: 2948112672977672143}
   - component: {fileID: 6783186705427655122}
   - component: {fileID: 4630657920775247408}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arch Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6941,7 +7006,7 @@ GameObject:
   - component: {fileID: 8182704999228160933}
   - component: {fileID: 3507444035234597341}
   - component: {fileID: 5388291746149799845}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Mesh Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7034,7 +7099,7 @@ GameObject:
   - component: {fileID: 2074533541585509664}
   - component: {fileID: 6953637231412253464}
   - component: {fileID: 2202040396673337790}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light Low Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7125,7 +7190,7 @@ GameObject:
   - component: {fileID: 5303806469237837594}
   - component: {fileID: 3241169175567356974}
   - component: {fileID: 5194916395045090601}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7243,7 +7308,7 @@ GameObject:
   - component: {fileID: 292560942346706986}
   - component: {fileID: 9005436994404530477}
   - component: {fileID: 3873615455997167065}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right Hinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7332,7 +7397,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3639029797081042991}
   - component: {fileID: 3337493113291754482}
-  m_Layer: 0
+  - component: {fileID: 5295114687370655719}
+  m_Layer: 3
   m_Name: Electric Truck - Ready To Drive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7374,6 +7440,42 @@ MonoBehaviour:
   car: {fileID: 7114275331932080648}
   startingWheels: {fileID: 11400000, guid: 2134c27d7e01ca34b8abbe1afd1fce05, type: 2}
   startingEngine: {fileID: 11400000, guid: 459d6790f7207544f9425f611924c092, type: 2}
+--- !u!114 &5295114687370655719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5508729196543395354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e041415c8bb596e47a286e68c2870ce5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriverSeat
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  car: {fileID: 7114275331932080648}
+  seatAnchor: {fileID: 4273289592707046099}
+  exitPoint: {fileID: 946013750981390281}
+  doorPoint: {fileID: 4540738726688686080}
+  enterRadius: 2
+  accelerateAction: {fileID: 832214670622170144, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  brakeAction: {fileID: 1069143676109365090, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  steerAction: {fileID: 5123594453973274030, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  handbrakeAction: {fileID: 2208263384929594797, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  toggleEngineAction: {fileID: -6059657412010738295, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  shiftUpAction: {fileID: 9073900740566688340, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  shiftDownAction: {fileID: 3197587312265848432, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
+  exitAction: {fileID: -6863074732419049665, guid: 67d1239777fa0e944b8dee2f1d7df18d, type: 3}
 --- !u!1 &5584499779203558573
 GameObject:
   m_ObjectHideFlags: 0
@@ -7383,7 +7485,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8626269272602382425}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cockpit Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7416,7 +7518,7 @@ GameObject:
   - component: {fileID: 5585607795296433967}
   - component: {fileID: 7542518761221423582}
   - component: {fileID: 2287299360896999665}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Headlight Low Beam Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7506,7 +7608,7 @@ GameObject:
   - component: {fileID: 7340193829197857293}
   - component: {fileID: 1186281230101049945}
   - component: {fileID: 5939488093550589593}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Drivetrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7594,7 +7696,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7264999774272141626}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7647,7 +7749,7 @@ GameObject:
   - component: {fileID: 4994108791959024643}
   - component: {fileID: 403144169857420589}
   - component: {fileID: 4429864871235722849}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Steering Wheel Placeholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7735,7 +7837,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5603512679097151092}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cameras
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7774,7 +7876,7 @@ GameObject:
   - component: {fileID: 6148196376959565513}
   - component: {fileID: 1984153291129622137}
   - component: {fileID: 2478651846314488011}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7864,7 +7966,7 @@ GameObject:
   - component: {fileID: 445936992559371783}
   - component: {fileID: 4351181133572536398}
   - component: {fileID: 9189169001814181980}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right Inner Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7954,7 +8056,7 @@ GameObject:
   - component: {fileID: 6024623797385024721}
   - component: {fileID: 1780187280937034579}
   - component: {fileID: 8964008930582004896}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Front Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8044,7 +8146,7 @@ GameObject:
   - component: {fileID: 746362840018692187}
   - component: {fileID: 7746172932658049927}
   - component: {fileID: 1563141650181752977}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Placeholder Front Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8134,7 +8236,7 @@ GameObject:
   - component: {fileID: 2266159469878428924}
   - component: {fileID: 3544480057277007882}
   - component: {fileID: 2353029511465781523}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Windshield Rear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8222,7 +8324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3289728240619906479}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Misc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8257,7 +8359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7531869926155063643}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Spotlights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8294,7 +8396,7 @@ GameObject:
   - component: {fileID: 1094631385931550171}
   - component: {fileID: 881684646927247579}
   - component: {fileID: 5832357028554993984}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Brake Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8384,7 +8486,7 @@ GameObject:
   - component: {fileID: 3965089915869682199}
   - component: {fileID: 2388072553151695831}
   - component: {fileID: 2725460492864455855}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Antenna
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8474,7 +8576,7 @@ GameObject:
   - component: {fileID: 2341077557324508101}
   - component: {fileID: 5434991733499297742}
   - component: {fileID: 6427129648389304828}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Headlight High Beam Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8564,7 +8666,7 @@ GameObject:
   - component: {fileID: 3708079545394170214}
   - component: {fileID: 6860916600998150652}
   - component: {fileID: 6525135231894686309}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Mesh Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8659,7 +8761,7 @@ GameObject:
   - component: {fileID: 1492528367062506852}
   - component: {fileID: 6243950962971684293}
   - component: {fileID: 450813079566151370}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -8674,8 +8776,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7205710107280986721}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.049948648, y: 0.0000000011684351, z: -5.843469e-11, w: 0.9987518}
-  m_LocalPosition: {x: 0, y: -3.2527955, z: 8.501059}
+  m_LocalRotation: {x: 0.049955606, y: 0, z: 0, w: 0.99875146}
+  m_LocalPosition: {x: 0, y: -3.2527144, z: 8.50109}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8827,7 +8929,7 @@ GameObject:
   - component: {fileID: 2529558110374826883}
   - component: {fileID: 7048691885316272029}
   - component: {fileID: 7405713402996253642}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Mirror
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8918,7 +9020,7 @@ GameObject:
   - component: {fileID: 9192488658790552248}
   - component: {fileID: 1713802805229970894}
   - component: {fileID: 5876865958350293928}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Trunk Hatch Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9008,7 +9110,7 @@ GameObject:
   - component: {fileID: 8016798554316517182}
   - component: {fileID: 7971116746702588964}
   - component: {fileID: 2511689437528757254}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Headlight Low Beam Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9096,7 +9198,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1788116105604365395}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bumpers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9131,7 +9233,7 @@ GameObject:
   - component: {fileID: 6032977870536444560}
   - component: {fileID: 8035998112356627028}
   - component: {fileID: 9084866394718609922}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Reverse Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9221,7 +9323,7 @@ GameObject:
   - component: {fileID: 4403815711021428908}
   - component: {fileID: 2320334813614472877}
   - component: {fileID: 8306203429496925398}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Current Speed (TMP) - Dashboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9401,7 +9503,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2312292322347002357}
   - component: {fileID: 4837645029861028347}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tire Sounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9531,7 +9633,7 @@ GameObject:
   - component: {fileID: 8601144743210501636}
   - component: {fileID: 5571993180428171707}
   - component: {fileID: 4480091605857828275}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right Window
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9620,7 +9722,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5855075741803869284}
   - component: {fileID: 481477781435179464}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Roof
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9674,7 +9776,7 @@ GameObject:
   - component: {fileID: 6696947619321841342}
   - component: {fileID: 6853076331330138216}
   - component: {fileID: 7317472174259813973}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Mesh Front Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9766,7 +9868,7 @@ GameObject:
   - component: {fileID: 1999900770538190008}
   - component: {fileID: 3953868329346359616}
   - component: {fileID: 1769935714311398457}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Windshield Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9856,7 +9958,7 @@ GameObject:
   - component: {fileID: 5633883700143693319}
   - component: {fileID: 1073013444049727084}
   - component: {fileID: 7010789494942528622}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9946,7 +10048,7 @@ GameObject:
   - component: {fileID: 801961618639537328}
   - component: {fileID: 5844987516747373734}
   - component: {fileID: 3345168884362418265}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arch Front Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10036,7 +10138,7 @@ GameObject:
   - component: {fileID: 1142770689660981301}
   - component: {fileID: 4904794815470579892}
   - component: {fileID: 3510977749617223859}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Right Low Beam Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10165,7 +10267,7 @@ GameObject:
   - component: {fileID: 1595195961086301154}
   - component: {fileID: 4883629121201559150}
   - component: {fileID: 3127087627362391020}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10282,7 +10384,7 @@ GameObject:
   - component: {fileID: 4256850308264226942}
   - component: {fileID: 3387599864495688585}
   - component: {fileID: 5019689491452528180}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Left Inner Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10372,7 +10474,7 @@ GameObject:
   - component: {fileID: 4180300794836638236}
   - component: {fileID: 2498724684053851779}
   - component: {fileID: 2445173080560698477}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Reverse Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10461,7 +10563,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4408207375879778095}
   - component: {fileID: 5552875005171502112}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Acceleration Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10551,7 +10653,7 @@ GameObject:
   - component: {fileID: 3222813298473382458}
   - component: {fileID: 5831920338643603734}
   - component: {fileID: 5638078081498868027}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10640,7 +10742,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2621329440066988898}
   - component: {fileID: 9149682516513414091}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10694,7 +10796,7 @@ GameObject:
   - component: {fileID: 6892916917717089241}
   - component: {fileID: 6553552730760949283}
   - component: {fileID: 2198937699559887445}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Placeholder Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10784,7 +10886,7 @@ GameObject:
   - component: {fileID: 5967076079620788139}
   - component: {fileID: 4771077872223843931}
   - component: {fileID: 4739850091498365263}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Steering Wheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10875,7 +10977,7 @@ GameObject:
   - component: {fileID: 4678890151643970781}
   - component: {fileID: 7874500294341007947}
   - component: {fileID: 5562451672270170172}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Overlay Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10979,7 +11081,7 @@ GameObject:
   - component: {fileID: 8233707366560282181}
   - component: {fileID: 1259567155339269948}
   - component: {fileID: 5953903687211999828}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Current Gear TMP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11116,7 +11218,7 @@ GameObject:
   - component: {fileID: 6753193013870030101}
   - component: {fileID: 5438455250594407425}
   - component: {fileID: 7414983398013845009}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Arch Rear Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11195,6 +11297,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8583649056681721246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 946013750981390281}
+  m_Layer: 3
+  m_Name: DriverExitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &946013750981390281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8583649056681721246}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.172, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7666245262582921323}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8707384660738194149
 GameObject:
   m_ObjectHideFlags: 0
@@ -11207,7 +11340,7 @@ GameObject:
   - component: {fileID: 8730340399391658116}
   - component: {fileID: 587288748045584389}
   - component: {fileID: 1006416525169757237}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11303,7 +11436,7 @@ GameObject:
   - component: {fileID: 1351366937982038856}
   - component: {fileID: 4762772802601304281}
   - component: {fileID: 3351279398157303408}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Turn Signal Front Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11393,7 +11526,7 @@ GameObject:
   - component: {fileID: 6309332569507570284}
   - component: {fileID: 2069759624693384148}
   - component: {fileID: 967434229274450381}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Current Speed TMP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11528,7 +11661,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8802345786186525561}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wheel Colliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11565,7 +11698,7 @@ GameObject:
   - component: {fileID: 8917895740616771620}
   - component: {fileID: 976129335308135613}
   - component: {fileID: 223744288223293905}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11640,7 +11773,7 @@ GameObject:
   - component: {fileID: 1169610934140035303}
   - component: {fileID: 7117655538448098836}
   - component: {fileID: 1760021684498350807}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Left Low Beam Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11767,7 +11900,7 @@ GameObject:
   - component: {fileID: 120721527947844686}
   - component: {fileID: 4488734287201089190}
   - component: {fileID: 2443859881564970306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Light Brake Rear Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11857,7 +11990,7 @@ GameObject:
   - component: {fileID: 3430047065862983819}
   - component: {fileID: 7886234635319432511}
   - component: {fileID: 5020507287849224945}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Light Handbrake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11947,7 +12080,7 @@ GameObject:
   - component: {fileID: 1029453878055508964}
   - component: {fileID: 8862547809988155032}
   - component: {fileID: 5159326077222769175}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door Right Mirror
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12038,7 +12171,7 @@ GameObject:
   - component: {fileID: 4309448731496447515}
   - component: {fileID: 4020584349542549943}
   - component: {fileID: 4438521688532127995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Interior Lever Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}

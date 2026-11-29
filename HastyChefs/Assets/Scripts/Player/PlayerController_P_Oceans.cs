@@ -29,6 +29,7 @@ public class PlayerController_P_Oceans : NetworkBehaviour
 
     [Header("References")]
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private CapsuleCollider bodyCollider;
 
     private CharacterController characterController;
     private Vector3 velocity;
@@ -38,16 +39,29 @@ public class PlayerController_P_Oceans : NetworkBehaviour
     public List<string> inventory = new List<string>();
     public bool frozen { get; private set; }
 
+    private Transform seatAnchor;
+    private float lastSeatYaw;
+    //public bool IsSeated => seatAnchor != null;
+    public SyncVar<bool> seated = new(false);
+    private int originalLayer;
+    private int seatedLayer;
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
         if (downed == null) downed = GetComponent<Downed>();
         enabled = false; // Update stays off until we know we're the owner
+        if (bodyCollider == null) bodyCollider = GetComponent<CapsuleCollider>();
+        originalLayer = bodyCollider.gameObject.layer;
+        seatedLayer = LayerMask.NameToLayer("SeatedPlayer");
     }
 
     protected override void OnSpawned()
     {
         base.OnSpawned();
+
+        seated.onChanged += ApplySeatedPhysics;
+        ApplySeatedPhysics(seated.value);
 
         if (!isOwner)
         {
@@ -87,6 +101,8 @@ public class PlayerController_P_Oceans : NetworkBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        seated.onChanged -= ApplySeatedPhysics;
     }
 
     private void Update()
@@ -94,8 +110,26 @@ public class PlayerController_P_Oceans : NetworkBehaviour
         if (frozen)
             return;
 
+        if (seated)
+        {
+            HandleRotation(); // can still look around, but no walking
+            return;
+        }
+
         HandleMovement();
         HandleRotation();
+    }
+
+    private void LateUpdate()
+    {
+        if (!seated) return;
+
+        transform.position = seatAnchor.position;
+
+        // Turn with the van so the view rotates when it steers
+        float yaw = seatAnchor.eulerAngles.y;
+        transform.Rotate(0f, Mathf.DeltaAngle(lastSeatYaw, yaw), 0f, Space.World);
+        lastSeatYaw = yaw;
     }
 
     public void SetFrozen(bool value)
@@ -147,6 +181,33 @@ public class PlayerController_P_Oceans : NetworkBehaviour
     {
         return Physics.Raycast(transform.position + Vector3.up * 0.03f, Vector3.down, groundCheckDistance);
     }
+
+    public void EnterSeat(Transform anchor)
+    {
+        seatAnchor = anchor;
+        lastSeatYaw = anchor.eulerAngles.y;
+        characterController.enabled = false;
+        velocity = Vector3.zero;
+        SetSeatedServerRpc(true);
+    }
+
+    public void ExitSeat(Vector3 exitPosition)
+    {
+        seatAnchor = null;
+        transform.position = exitPosition;
+        characterController.enabled = true;
+        velocity = Vector3.zero;
+        SetSeatedServerRpc(false);
+    }
+
+    private void ApplySeatedPhysics(bool isSeated)
+    {
+        bodyCollider.gameObject.layer = isSeated ? seatedLayer : originalLayer;
+    }
+
+    [ServerRpc(requireOwnership: true)]
+    private void SetSeatedServerRpc(bool value) => seated.value = value;
+
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()

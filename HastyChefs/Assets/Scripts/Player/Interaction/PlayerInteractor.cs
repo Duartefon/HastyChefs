@@ -77,7 +77,10 @@ public class PlayerInteractor : NetworkBehaviour
         if (target == null || target is not IInteractable interactable) return;
         if (!interactable.CanInteract(this)) return;
 
-        float distance = Vector3.Distance(transform.position, target.transform.position);
+        Vector3 targetPos = target is IInteractionPoint p ? p.InteractionPosition : target.transform.position;
+        float distance = Vector3.Distance(transform.position, targetPos);
+
+        //float distance = Vector3.Distance(transform.position, target.transform.position);
         if (distance > range + 1f) return; // lag tolerance (+1f)
 
         interactable.ServerInteract(this);
