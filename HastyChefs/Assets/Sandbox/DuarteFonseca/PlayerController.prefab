@@ -305,11 +305,12 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
+  _movementSettings: {fileID: 11400000, guid: fbfd3b0d7936c215bad62c560c19d2df, type: 2}
   camerasPrefab: {fileID: 1129979719886897895, guid: 295e519b3061090cda2fcb95b3fb22b1, type: 3}
   groundLayer:
     serializedVersion: 2
     m_Bits: 55
-  cameraHolder: {fileID: 5053426509091375278}
+  cameraPivot: {fileID: 5053426509091375278}
   crouchPivot: {fileID: 6224089817969269876}
 --- !u!54 &2731078656215572833
 Rigidbody:

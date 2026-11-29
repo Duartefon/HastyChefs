@@ -64,6 +64,7 @@
             private ClockDelay _airBornTimer;
 
             private SpringForce _levitationSpringForce;
+            
             public bool IsCrouching { get; set; }
             //TODO:
             // Possibly turn this into a machine state
@@ -75,8 +76,9 @@
             [SerializeField] private float airAcceleration = 80f;
             [Tooltip("Low speed cap along the wish direction (classic Quake/CS uses ~1.0 to 1.5)")]
             [SerializeField] private float airMaxWishSpeed = 1.2f;
-            
+
        
+            
             
             protected override void OnSpawned()
             {
@@ -246,7 +248,7 @@
                     
                 }
 
-                if (_playerInput.SprintVector > 0 && _playerInput.Tumble.triggered &&
+                if (_playerInput.SprintHeld && _playerInput.Tumble.triggered &&
                     _rigidbody.linearVelocity.magnitude > _playerControllerSettings.TumbleVelocityThreshold)
                 {
                     _isTumbling = true;
@@ -305,7 +307,7 @@
             public void HandleCrouch()
             {
                 var cameraPosition = cameraHolder.localPosition;
-                IsCrouching = _playerInput.CrouchVector > 0;
+                IsCrouching = _playerInput.CrouchPressed ;
                 if (IsCrouching)
                 {
                    
@@ -329,13 +331,13 @@
 
             public void HandleJump()
             {
-                
+          /*      
             if (_playerInput.JumpVector >0 && isGrounded)
             {
                 Vector3 vel = _rigidbody.linearVelocity;
                 _rigidbody.linearVelocity = new Vector3(vel.x, 0f, vel.z);
                 _rigidbody.AddForce(Vector3.up * _playerControllerSettings.JumpForce, ForceMode.Impulse);
-            }
+            }*/
             }
 
             //trying air accell to see if it's fun
@@ -360,7 +362,7 @@
             private void GroundMove(Vector3 wishDir)
             {
                 
-                var speed = _playerInput.SprintVector > 0 ? _playerControllerSettings.SprintSpeed : _playerControllerSettings.MoveSpeed;
+                var speed = _playerInput.SprintHeld ?_playerControllerSettings.SprintSpeed : _playerControllerSettings.MoveSpeed;
                 Vector3 currentHorizontal = new Vector3(_rigidbody.linearVelocity.x, 0f, _rigidbody.linearVelocity.z);
                 Vector3 targetHorizontal = wishDir * speed;
                 Vector3 velocityChange = Vector3.MoveTowards(currentHorizontal, targetHorizontal, _playerControllerSettings.Acceleration * Time.fixedDeltaTime) - currentHorizontal;

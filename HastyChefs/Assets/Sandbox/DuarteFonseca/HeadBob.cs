@@ -11,8 +11,10 @@ public class HeadBob : MonoBehaviour
     [SerializeField] private HeadBobSettings _headBobSettings;
     private Vector3 _startPos;
     private Rigidbody _playerBody;
-    private Sandbox.DuarteFonseca.PlayerController _playerController;
+
     private float _cycleProgress;
+    
+    private PlayerContext _playerContext;
 
     private void Awake()
     {
@@ -22,7 +24,8 @@ public class HeadBob : MonoBehaviour
 
     private void Start()
     {
-        _playerController = GetComponent<Sandbox.DuarteFonseca.PlayerController>();
+        _playerContext = GetComponent<PlayerStateMachine>().Context;
+        
     }
 
     private void Update()
@@ -39,7 +42,7 @@ public class HeadBob : MonoBehaviour
         
         
         float speed = new Vector3(_playerBody.linearVelocity.x, 0f, _playerBody.linearVelocity.z).magnitude;
-        bool isGrounded = _playerController.IsGrounded;
+        bool isGrounded = _playerContext.IsGrounded;
 
         if (speed < _toggleSpeed || !isGrounded)
         {

@@ -38,9 +38,13 @@ public readonly struct PlayerActions
     public Vector2 MoveVector => Move.ReadValue<Vector2>();
     public Vector2 LookVector => Look.ReadValue<Vector2>();
     
-    public float JumpVector => Jump.ReadValue<float>();
+    public bool JumpPressed => Jump.WasPressedThisFrame();
     
-    public float CrouchVector => Crouch.ReadValue<float>();
-    public float SprintVector => Sprint.ReadValue<float>();
+    public bool CrouchPressed => Crouch.WasPressedThisFrame();
+    public bool SprintPressed => Sprint.WasPressedThisFrame();
+
+    public bool SprintHeld => Sprint.IsPressed();
     
+    public bool TumblePressed => Tumble.WasPressedThisFrame();
+
 }

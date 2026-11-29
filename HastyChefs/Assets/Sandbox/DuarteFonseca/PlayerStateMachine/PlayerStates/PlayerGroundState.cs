@@ -1,58 +1,80 @@
+using System;
 using Sandbox.DuarteFonseca.PlayerStateMachine;
 using UnityEngine;
 
-public class PlayerGroundState : IState
+public class PlayerGroundState : State
 {
      
-     private PlayerContext _context;
+
 
      private Rigidbody _rigidbody;
      private PlayerActions  _input ;
-     private Collider[] groundColliders;
      
      
-            private SpringForce _levitationSpringForce;
+    private SpringForce _levitationSpringForce;
+    
+    private CapsuleCollider _capsuleCollider;
+
+    private bool _isCrouching = false;
+    private Transform _crouchPivot;
+    private Transform _cameraPivot;
+    
      
-     public PlayerGroundState(PlayerContext playerContext)
+     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot)
      {
+
+         ChangeState = changeState;
          
-         Debug.Log("FUI CHAMADO PRIMEIRO");
-          _context =  playerContext;
+          Context =  playerContext;
           _rigidbody = playerContext.Rigidbody;
           _input = playerContext.Input;
 
-          groundColliders = new Collider[8];
-
+          _capsuleCollider = capsuleCollider;
+          _crouchPivot = crouchPivot;
+          _cameraPivot = cameraPivot;
+          
           
           _levitationSpringForce = new SpringForce(
               transform: _rigidbody.transform, 
               rigidbody: _rigidbody, 
-              hitLayerMask: _context.GroundLayer, 
+              hitLayerMask: Context.GroundLayer, 
               rayMaxDistance:6f
           );
+          
+          
      }
 
-     public void PhysicsUpdate()
-     {
-        Debug.Log("FUI CHAMADO: ");
+     
+     public override void PhysicsUpdate(){
          
-          HandleGroundCheck();
+         
+         
+          Debug.Log("AM I GROunded?" + Context.IsGrounded);
+          Context.HandleGroundCheck();
+          
+          
+          
+         
+          
           HandleMove();
-          if(_context.IsGrounded)
+          if(Context.IsGrounded)
             HandleLevitation();
           HandleJump();
+            HandleCrouch();
+           HandleTumble();
+            UpdateTumbleOrientation();
           
-          var gravAccel = _context.IsGrounded ? 0.0f : _context.ControllerSettings.Gravity; 
+          var gravAccel = Context.IsGrounded ? 0.0f : Context.ControllerSettings.Gravity; 
         _rigidbody.AddForce(Vector3.down * gravAccel, ForceMode.Acceleration);
           
      }
      
      public void HandleJump()
      {
-         var isGrounded = _context.IsGrounded;
+         var isGrounded = Context.IsGrounded;
          var _playerInput = _input;
-         var _playerControllerSettings = _context.ControllerSettings;
-         if (_playerInput.JumpVector >0 && isGrounded)
+         var _playerControllerSettings = Context.ControllerSettings;
+         if (_playerInput.JumpPressed && isGrounded)
          {
              Vector3 vel = _rigidbody.linearVelocity;
              _rigidbody.linearVelocity = new Vector3(vel.x, 0f, vel.z);
@@ -62,9 +84,9 @@ public class PlayerGroundState : IState
      
      private void HandleMove()
         {
-            var _playerInput =  _context.Input;
-            var playerCamera = _context.Camera;
-            var isGrounded = _context.IsGrounded;
+            var _playerInput =  Context.Input;
+            var playerCamera = Context.Camera;
+            var isGrounded = Context.IsGrounded;
             
             
             Vector2 input = _playerInput.MoveVector;
@@ -75,35 +97,14 @@ public class PlayerGroundState : IState
 
              if (isGrounded)
                 GroundMove(wishDir);
-   
-            else //go to air state
-                AirAccelerate(wishDir);
             
-            
+            else 
+                 ChangeState.Invoke(PlayerStates.Air);
         }
-        private void AirAccelerate(Vector3 wishDir)
-        {
-            var airMaxWishSpeed = _context.ControllerSettings.AirMaxWishSpeed;
-            var airAcceleration = _context.ControllerSettings.AirAcceleration;
-            
-            if (wishDir.sqrMagnitude < 0.001f) return;
+     
+     
 
-            Vector3 currentHorizontal = new Vector3(_rigidbody.linearVelocity.x, 0f, _rigidbody.linearVelocity.z);
-
-            // 1. Project current velocity onto the desired movement direction
-            float currentSpeedInWishDir = Vector3.Dot(currentHorizontal, wishDir);
-
-            // 2. Only accelerate up to the low wish-speed cap (the secret to CS air-strafing)
-            float addSpeed = airMaxWishSpeed - currentSpeedInWishDir;
-            if (addSpeed <= 0f) return;
-
-            // 3. Calculate acceleration step and clamp it so we don't overshoot the cap
-            float accelSpeed = airAcceleration * _context.ControllerSettings.MoveSpeed * Time.fixedDeltaTime;
-            if (accelSpeed > addSpeed)
-                accelSpeed = addSpeed;
-
-            _rigidbody.AddForce(wishDir * accelSpeed, ForceMode.VelocityChange);
-        }
+    
      
         private void HandleLevitation()
         {
@@ -114,12 +115,10 @@ public class PlayerGroundState : IState
 
         private void GroundMove(Vector3 wishDir)
         {
-        
-           
-            var sprintSpeed = _context.ControllerSettings.SprintSpeed;
-            var moveSpeed = _context.ControllerSettings.MoveSpeed; 
-            var speed = _input.SprintVector > 0 ? sprintSpeed : moveSpeed;
-            var acceleration = _context.ControllerSettings.Acceleration;
+            var sprintSpeed = Context.ControllerSettings.SprintSpeed;
+            var moveSpeed = Context.ControllerSettings.MoveSpeed; 
+            var speed = _input.SprintHeld? sprintSpeed : moveSpeed;
+            var acceleration = Context.ControllerSettings.Acceleration;
             
             Vector3 currentHorizontal = new Vector3(_rigidbody.linearVelocity.x, 0f, _rigidbody.linearVelocity.z);
             Vector3 targetHorizontal = wishDir * speed;
@@ -128,24 +127,139 @@ public class PlayerGroundState : IState
             
             _rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
         }
-        
-        public void HandleGroundCheck()
+        public void HandleCrouch()
         {
-            var transform = _rigidbody.transform;
-            Vector3 groundHeight = _context.ControllerSettings.GroundHeight();
-            var radius =  _context.ControllerSettings.Radius;
-            var groundLayer = _context.GroundLayer;
-            Vector3 startPosition = transform.position + groundHeight; 
-            var size = Physics.OverlapSphereNonAlloc(startPosition, radius: radius, groundColliders, groundLayer);
-
-            _context.IsGrounded = size >= 1;
-
+            
+            
+            var cameraPosition = _cameraPivot.localPosition;
+            _isCrouching = Context.Input.CrouchPressed;
+            if (_isCrouching)
+            {
+                   
+                _capsuleCollider.height = 1.45f;
+                _capsuleCollider.center = new Vector3(0, -0.5f, 0);
+         
+            }
+            else
+            {
+                _capsuleCollider.height = 2;
+                _capsuleCollider.center = new Vector3();
+            }
                 
-          
-              
+            float targetY = _isCrouching ? Context.ControllerSettings.CrouchingEyeHeight : Context.ControllerSettings.StandingEyeHeight;
+            Vector3 currentPos = _crouchPivot.localPosition;
+            currentPos.y = Mathf.Lerp(currentPos.y, targetY, Context.ControllerSettings.CrouchTransitionSpeed * Time.deltaTime);
+            _crouchPivot.localPosition = currentPos;
                 
         }
+        
+            public void HandleTumble()
+            {
 
+                var input = Context.Input;
+                if (Context.IsTumbled && Context.IsGrounded )
+                {
+                    if ( input.SprintHeld)
+                    {
+                        Context.IsTumbled = false;
+                        
+                        returnToWalking();
+                    return;
+                    }
+                    
+                }
 
+                if ( !Context.IsTumbled && input.SprintHeld && input.TumblePressed &&
+                    _rigidbody.linearVelocity.magnitude > Context.ControllerSettings.TumbleVelocityThreshold)
+                {
+                    Context.IsTumbled = true;
+
+                    // 1. Get flat forward & right directions from where Cinemachine is currently looking
+                    Vector3 flatForward = Vector3.ProjectOnPlane(Context.Camera.transform.forward, Vector3.up).normalized;
+                    if (flatForward.sqrMagnitude < 0.001f)
+                        flatForward = Vector3.forward;
+
+                    Vector3 flatRight = Vector3.Cross(Vector3.up, flatForward).normalized;
+
+                     
+                    // 3. Tilt 90° forward around flatRight without adding Y-axis twist
+                    Quaternion diveRotation = Quaternion.AngleAxis(90f, flatRight) * Quaternion.identity;
+                    _rigidbody.MoveRotation(diveRotation);
+                    
+                    // 4. Launch forward along your look direction
+                    _rigidbody.AddForce((flatForward + Vector3.up * 0.25f) * Context.ControllerSettings.TumbleSpeed, ForceMode.Impulse);
+                }
+                
+            
+            }
+            
+            void returnToWalking()
+            {
+                
+                // 1. Get flat forward & right directions from where Cinemachine is currently looking
+                Vector3 flatForward = Vector3.ProjectOnPlane(Context.Camera.transform.forward, Vector3.up).normalized;
+                if (flatForward.sqrMagnitude < 0.001f)
+                    flatForward = Vector3.forward;
+
+                Vector3 flatRight = Vector3.Cross(Vector3.left, flatForward).normalized;
+
+                Debug.Log("FlatRight: " + flatRight);
+                // 3. Tilt 90° forward around flatRight without adding Y-axis twist
+                Quaternion diveRotation = Quaternion.AngleAxis(-90f, flatRight) * Quaternion.identity; //it works, but I don't udernstand why the y axis is the right one
+                _rigidbody.MoveRotation(diveRotation);
+                
+            }
+            
+            private void UpdateTumbleOrientation()
+            {
+                if (!Context.IsTumbled) return;
+
+                Vector3 flatForward = GetFlatLookDirection();
+                Quaternion targetRotation = GetProneRotation(flatForward);
+
+                // Smoothly steer the lying-down capsule to point its head/feet toward where the player looks
+                Quaternion smoothedRotation = Quaternion.Slerp(
+                    _rigidbody.rotation,
+                    targetRotation,
+                    Context.ControllerSettings.TumbleTurnSpeed * Time.fixedDeltaTime
+                );
+
+                _rigidbody.MoveRotation(smoothedRotation);
+                
+                
+            }
+
+            private Vector3 GetFlatLookDirection()
+            {
+                Vector3 flatForward = Vector3.ProjectOnPlane(Context.Camera.transform.forward, Vector3.up).normalized;
+                return flatForward.sqrMagnitude < 0.001f ? Vector3.forward : flatForward;
+            }
+
+            private Quaternion GetProneRotation(Vector3 flatForward)
+            {
+                // Because the capsule is lying flat:
+                // - Its local Up (+Y, top of head) points forward along flatForward
+                // - Its local Forward (+Z, chest) points straight down into the floor (Vector3.down)
+                return Quaternion.LookRotation(Vector3.down, flatForward);
+            }
+  
+        
+/*
+            
+        private void RotateModel()
+        { 
+                
+            cameraHolder.localRotation = Quaternion.identity;
+            horizontalRotation += _playerInput.LookVector.x * _playerControllerSettings.SensX;
+                        
+            // 2. Smoothly align the human 3D model's Y-rotation to match look direction
+            Quaternion targetBodyRotation = Quaternion.Euler(0f, horizontalRotation, 0f);
+            playerModel.transform.rotation = Quaternion.Slerp(
+                playerModel.transform.rotation,
+                targetBodyRotation,
+                _playerControllerSettings.ModelTurnSpeed * Time.deltaTime);
+                
+        }
+        */
  
 }

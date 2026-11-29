@@ -1,49 +1,66 @@
+using System;
 using PurrNet;
+using Unity.VisualScripting;
+using UnityEngine;
 
 namespace Sandbox.DuarteFonseca.PlayerStateMachine
 {
     public abstract class StateMachineNetwork : NetworkBehaviour
     {
-        protected IState _currentState;
-        protected IState _lastCurrentState;
+        protected IState CurrentState;
+        protected IState LastCurrentState;
         
     
     
+
     
         protected abstract override void OnSpawned();
 
         protected abstract override void OnDespawned();
-        
+
+
+
+        protected void OnChangeState(IState newState)
+        {
+            if (CurrentState == newState || !isOwner) return;
+            LastCurrentState =  CurrentState;
+            CurrentState = newState;
+        }
+
+  
+
         //On start, if this class gets a null error, it will stop initializing correctly classes that 
         // inherit this one, therefore I have to guard clause the first update cycle against currentState
         // Update is called once per frame
         void Update()
         {
-            if(_currentState == null) return;
+            if(CurrentState == null) return;
             if(!isOwner ) return;
 
 
            
-            _currentState.Update();
+            CurrentState.Update();
+            
         }
 
         void FixedUpdate()
         {
-            if(_currentState == null) return;
+            if(CurrentState == null) return;
             if(!isOwner) return;
 
+            CurrentState.PhysicsUpdate();
             
-            _currentState.PhysicsUpdate();
+            
         }
 
 
         void LateUpdate()
         {
-            if(_currentState == null) return;
+            if(CurrentState == null) return;
             if(!isOwner) return;
 
             
-            _currentState.LateUpdate();
+            CurrentState.LateUpdate();
         }
         
         

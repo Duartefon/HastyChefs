@@ -18,6 +18,7 @@ public class PlayerControllerSettings
 
     private float _tumbleVelocityThreshold = 4f;
     private float _tumbleSpeed = 20f;
+    private float _tumbleTurnSpeed = 8f;
     [Header("Height Settings")]
     private float _standingEyeHeight = 1.6f;
     private float _crouchingEyeHeight = 0.9f;
@@ -25,18 +26,68 @@ public class PlayerControllerSettings
     
     private float _modelTurnSpeed = 5f;
     private float _heightOffset = 1.25f;
-    private float radius = 0.55f;
+    private float _radius = 0.55f;
 
     
     [Header("Air Movement (CS-Style)")]
-    public float AirAcceleration = 80f;
+    private float _airAcceleration = 80f;
     [Tooltip("Low speed cap along the wish direction (classic Quake/CS uses ~1.0 to 1.5)")]
-    public float AirMaxWishSpeed = 1.2f;
-    
+    private float _airMaxWishSpeed = 1.2f;
+
+
+    public void UpdatePlayercontrollerSettings(MovementSettings movementSettings)
+    {
+        //Movement 
+        _moveSpeed = movementSettings.moveSpeed;
+        _sprintSpeed = movementSettings.sprintSpeed;
+        _jumpForce = movementSettings.jumpForce;
+        _gravity = movementSettings.gravity;
+        _acceleration = movementSettings.acceleration;
+        
+        // Air Movement Settings
+        _airAcceleration = movementSettings.AirAcceleration;
+        _airMaxWishSpeed = movementSettings.AirMaxWishSpeed;
+        
+        
+        
+        //SphereRaycast to check ground
+        _groundCheckDistance = movementSettings.groundCheckDistance;
+        _heightOffset = movementSettings.heightOffset;
+        _radius = movementSettings.radius;
+        
+        //Tumble Settings
+        _tumbleVelocityThreshold = movementSettings.tumbleVelocityThreshold;
+        _tumbleTurnSpeed = movementSettings.tumbleTurnSpeed;
+        _tumbleSpeed = movementSettings.tumbleSpeed;
+        
+        
+        //Crouching Settings
+        _standingEyeHeight = movementSettings.standingEyeHeight;
+        _crouchingEyeHeight = movementSettings.crouchingEyeHeight;
+        _crouchTransitionSpeed = movementSettings.crouchTransitionSpeed;
+        
+        //Model Settings
+        _modelTurnSpeed = movementSettings.modelTurnSpeed;
+        
+    }
+
+    public float AirAcceleration
+    {
+        get => _airAcceleration;
+        set => _airAcceleration = value;
+    }
+
+    public float AirMaxWishSpeed
+    {
+        get => _airMaxWishSpeed;
+        set => _airMaxWishSpeed = value;
+    }
+
+
     public float Radius
     {
-        get => radius;
-        set => radius = value;
+        get => _radius;
+        set => _radius = value;
     }
     
 
@@ -110,6 +161,12 @@ public class PlayerControllerSettings
     {
         get => _tumbleVelocityThreshold;
         set => _tumbleVelocityThreshold = value;
+    }
+
+    public float TumbleTurnSpeed
+    {
+        get => _tumbleTurnSpeed;
+        set => _tumbleTurnSpeed = value;
     }
 
     public float TumbleSpeed
