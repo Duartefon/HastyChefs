@@ -22,6 +22,7 @@ public class PlayerStateMachine : StateMachineNetwork
     
     [Header("References")]
     [SerializeField] private MovementSettings _movementSettings;
+    [SerializeField] private SpringForceSettings _springUprightSettings;
     
     [SerializeField] private GameObject camerasPrefab; // no futuro ver como ser o game manager a lidar com o spawn do player E das cameras e atribuir a camera
     [SerializeField] private LayerMask groundLayer;
@@ -43,6 +44,8 @@ public class PlayerStateMachine : StateMachineNetwork
     
     private Action<PlayerStates> _changeState;
     
+    
+    
 
     protected override void OnSpawned()
     {
@@ -58,7 +61,6 @@ public class PlayerStateMachine : StateMachineNetwork
         SetupInput();
         
         GetComponent<PlayerInteractor>().Camera = Context.Camera;
-       
         
         
         
@@ -73,7 +75,10 @@ public class PlayerStateMachine : StateMachineNetwork
                 capsuleCollider: GetComponent<CapsuleCollider>(),
                 cameraPivot: cameraPivot, 
                 crouchPivot: crouchPivot,
-                stamina:  stamina) },
+                stamina:  stamina,
+                 springUprightSettings: _springUprightSettings
+                 
+                 ) },
             
             { PlayerStates.Air, new PlayerAirState(_context, _changeState) },
         };
@@ -109,17 +114,20 @@ public class PlayerStateMachine : StateMachineNetwork
         PlayerActions playerActions = new PlayerActions(playerInput);
         var rb = GetComponent<Rigidbody>();
         var cs = new PlayerControllerSettings();
-        
+      
         _context =  new PlayerContext(
             currentState: CurrentState, 
             input: playerActions,
             controllerSettings: cs,
+            
             rigidbody: rb, 
             camera: playerCamera,
             groundLayer: groundLayer
             );
    
         Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
+    
+        
         
         _context.Downed = downed;
         _downedVisual.cameraTransform = cameraPivot;
@@ -158,8 +166,12 @@ public class PlayerStateMachine : StateMachineNetwork
     {
         
         #if UNITY_EDITOR
-        if(_context != null ) 
+        if (_context != null)
+        {
             Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
+
+
+    }
         #endif
     }
 

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: SO_MovementSettings
   m_EditorClassIdentifier: Assembly-CSharp::MovementSettings
   moveSpeed: 5
-  sprintSpeed: 8
-  jumpForce: 15.6
+  sprintSpeed: 31
+  jumpForce: 7.6
   gravity: 20
-  groundCheckDistance: 0.2
+  groundCheckDistance: 0.3
   acceleration: 50
   tumbleVelocityThreshold: 4
   tumbleSpeed: 20
@@ -24,8 +24,8 @@ MonoBehaviour:
   standingEyeHeight: 0.8
   crouchingEyeHeight: 0.9
   crouchTransitionSpeed: 10
-  modelTurnSpeed: 5
-  heightOffset: 1.25
-  radius: 0.55
+  modelTurnSpeed: 7.2
+  heightOffset: 1.1
+  radius: 0.47
   AirAcceleration: 80
   AirMaxWishSpeed: 1.2

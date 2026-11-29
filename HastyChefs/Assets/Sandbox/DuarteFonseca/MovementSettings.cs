@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 public class MovementSettings : ScriptableObject
 {
     
-     [Range(0.1f, 20)] public float moveSpeed = 5f;
+    [Range(0.1f, 20)] public float moveSpeed = 5f;
 
     [Range(0.1f, 50 )] public float sprintSpeed = 8f;
     [Range(0.1f, 50)] public float jumpForce = 25f;

@@ -20,12 +20,13 @@ public class HeadBob : MonoBehaviour
     {
         _startPos = _camera.localPosition;
         _playerBody = GetComponent<Rigidbody>();
+        
     }
 
     private void Start()
     {
         _playerContext = GetComponent<PlayerStateMachine>().Context;
-        
+
     }
 
     private void Update()

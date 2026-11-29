@@ -463,6 +463,7 @@ MonoBehaviour:
   _invertedPathToNearestParent: 
   _directChildren: []
   _movementSettings: {fileID: 11400000, guid: fbfd3b0d7936c215bad62c560c19d2df, type: 2}
+  _springUprightSettings: {fileID: 11400000, guid: ac198a39113cda9d2902c99221792b75, type: 2}
   camerasPrefab: {fileID: 1129979719886897895, guid: 295e519b3061090cda2fcb95b3fb22b1, type: 3}
   groundLayer:
     serializedVersion: 2

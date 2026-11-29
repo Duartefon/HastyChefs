@@ -21,6 +21,7 @@ public class PlayerContext : IEntityContext
     
      public PlayerActions Input { get; set; }
      public  PlayerControllerSettings ControllerSettings { get; set; }
+     public SpringForceSettings SpringForceSettings { get; set; }
      public Rigidbody Rigidbody { get; set; }
      public Camera Camera {get; set;}
      public Downed Downed { get; set; }
@@ -36,6 +37,7 @@ public class PlayerContext : IEntityContext
         CurrentState = currentState;
         Input =  input;
         ControllerSettings = controllerSettings;
+        SpringForceSettings = new SpringForceSettings();
         Rigidbody = rigidbody;
         Camera = camera;
         GroundLayer = groundLayer;

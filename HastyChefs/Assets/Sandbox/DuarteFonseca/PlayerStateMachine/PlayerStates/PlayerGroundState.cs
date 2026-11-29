@@ -11,7 +11,8 @@ public class PlayerGroundState : State
      private PlayerActions  _input ;
      
      
-    private SpringForce _levitationSpringForce;
+    private SpringForce LevitationSpringForce { get; }
+    private SpringForceSettings _springUprightSettings;
     
     private CapsuleCollider _capsuleCollider;
 
@@ -21,8 +22,12 @@ public class PlayerGroundState : State
 
     private Stamina _stamina;
     
+    
+    
+  
+    
      
-     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot, Stamina stamina)
+     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot, Stamina stamina, SpringForceSettings springUprightSettings )
      {
 
         ChangeState = changeState;
@@ -38,14 +43,19 @@ public class PlayerGroundState : State
         _stamina = stamina;
 
 
-        _levitationSpringForce = new SpringForce(
+        LevitationSpringForce = new SpringForce(
           transform: _rigidbody.transform, 
           rigidbody: _rigidbody, 
           hitLayerMask: Context.GroundLayer, 
           rayMaxDistance:6f
         );
 
-          
+        _springUprightSettings = springUprightSettings;
+
+
+
+
+
      }
 
 
@@ -55,11 +65,14 @@ public class PlayerGroundState : State
          Debug.Log("ESTOU A SER CHAMADO?");
         if(Context.IsDowned)
             ChangeState(PlayerStates.Downed);
+        LevitationSpringForce.UpdateSpringForceSettings(settings: _springUprightSettings);
+    
      }
 
 
      public override void PhysicsUpdate(){
-
+ 
+         
          if (Context.IsDowned)
          {
             ChangeState(PlayerStates.Downed);
@@ -126,7 +139,7 @@ public class PlayerGroundState : State
         private void HandleLevitation()
         {
             
-            _levitationSpringForce.ApplySpringForce();
+            LevitationSpringForce.ApplySpringForce();
         }
 
 

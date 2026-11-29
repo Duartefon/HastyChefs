@@ -27,6 +27,15 @@ public class SpringForce
 
 
     }
+    
+    public void UpdateSpringForceSettings(SpringForceSettings settings)
+    {
+        springStartPosition = settings.springStartPosition;
+        RideSpringDamper = settings.RideSpringDamper;
+        RideSpringStrength = settings.RideSpringStrength;
+        
+        
+    }
 
     // Update is called once per frame
     public void ApplySpringForce()
