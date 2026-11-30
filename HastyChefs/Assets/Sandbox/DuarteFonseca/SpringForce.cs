@@ -1,8 +1,8 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SpringForce
 {
-    private Vector3 springStartPosition;
     private float RideSpringDamper = 4f;
     private float RideSpringStrength = 5f;
 
@@ -13,6 +13,9 @@ public class SpringForce
     private float _rayMaxDistance;
     private float _rideHeight = 2f;
 
+    private Vector3 _startPosOffset;
+
+    private float _thresholdToIgnoreForce;
 
     public SpringForce(Transform transform, Rigidbody rigidbody, LayerMask hitLayerMask, float rayMaxDistance = 3,
         float rideHeight = 2f)
@@ -25,26 +28,30 @@ public class SpringForce
 
 
 
-
     }
     
     public void UpdateSpringForceSettings(SpringForceSettings settings)
     {
-        springStartPosition = settings.springStartPosition;
         RideSpringDamper = settings.RideSpringDamper;
         RideSpringStrength = settings.RideSpringStrength;
         
-        
+        _rayMaxDistance = settings.RayMaxDistance;
+        _startPosOffset = settings.springStartPosition;
+
+        _rideHeight = settings.HeightOffset;
+
+        _thresholdToIgnoreForce = settings.ThresholdToIgnoreForce;
+
     }
 
     // Update is called once per frame
     public void ApplySpringForce()
     {
-        Vector3 startPosition = _originTransform.position + Vector3.down * 0.5f;
+        Vector3 startPosition = _originTransform.position + Vector3.down * _startPosOffset.z;
         
         bool rayDidHit =
             Physics.Raycast(startPosition, Vector3.down, out RaycastHit hit, _rayMaxDistance, _hitLayerMask);
-        Debug.DrawRay(startPosition, Vector3.down, Color.red);
+        Debug.DrawRay(startPosition, Vector3.down*_rayMaxDistance, rayDidHit ? Color.deepSkyBlue : Color.red);
 
         if (rayDidHit)
         {
@@ -71,8 +78,12 @@ public class SpringForce
 
             float springForce = (springScaleForce * RideSpringStrength) - (relativeVelocity * RideSpringDamper);
 
+         
+            Debug.Log($"SPRINGFORCE: {springForce}");
             _rigidbody.AddForce(rayDirection * springForce);
 
         }
+        
     }
+    
 }

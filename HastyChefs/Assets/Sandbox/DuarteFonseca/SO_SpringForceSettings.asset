@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb3f19a9ac5d43856bedd9de8da1627d, type: 3}
   m_Name: SO_SpringForceSettings
   m_EditorClassIdentifier: Assembly-CSharp::SpringForceSettings
-  springStartPosition: {x: 0, y: 0, z: -0.36}
-  RideSpringDamper: 7.41
-  RideSpringStrength: 5.19
-  _hitLayerMask:
+  springStartPosition: {x: 0, y: 3.58, z: 1}
+  RideSpringDamper: 3.5
+  RideSpringStrength: 35.6
+  HitLayerMask:
     serializedVersion: 2
     m_Bits: 0
-  _rayMaxDistance: 16.12
-  _rideHeight: 10.17
+  RayMaxDistance: 1.68
+  HeightOffset: 0.675
+  ThresholdToIgnoreForce: 0

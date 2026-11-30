@@ -6,13 +6,20 @@ public class SpringForceSettings : ScriptableObject
 {
     
     public Vector3 springStartPosition;
-    [Range(0,15f)]
+    [Range(0,50f)]
     public float RideSpringDamper = 4f;
-    [Range(0,15f)]
+    [Range(0,50f)]
     public float RideSpringStrength = 5f;
 
-    public LayerMask _hitLayerMask;
-    public float _rayMaxDistance;
-    public float _rideHeight = 2f;
+    public LayerMask HitLayerMask;
+    public float RayMaxDistance;
+    public float HeightOffset = 1.25f;
+
+    public float ThresholdToIgnoreForce;
+    
+    public Vector3 GroundHeight()
+    {
+        return Vector3.down * HeightOffset; 
+    }
 
 }

@@ -1,5 +1,6 @@
 using System;
 using Sandbox.DuarteFonseca.PlayerStateMachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerGroundState : State
@@ -27,7 +28,9 @@ public class PlayerGroundState : State
   
     
      
-     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState, CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot, Stamina stamina, SpringForceSettings springUprightSettings )
+     public PlayerGroundState(PlayerContext playerContext, Action<PlayerStates> changeState,
+         CapsuleCollider capsuleCollider, Transform crouchPivot, Transform cameraPivot, Stamina stamina,
+         SpringForceSettings springUprightSettings )
      {
 
         ChangeState = changeState;
@@ -62,10 +65,7 @@ public class PlayerGroundState : State
      public override void Update()
      {
          
-         Debug.Log("ESTOU A SER CHAMADO?");
-        if(Context.IsDowned)
-            ChangeState(PlayerStates.Downed);
-        LevitationSpringForce.UpdateSpringForceSettings(settings: _springUprightSettings);
+       
     
      }
 
@@ -87,16 +87,21 @@ public class PlayerGroundState : State
          
           
         HandleMove();
-        if(Context.IsGrounded)
-            HandleLevitation();
+        HandleLevitation();
         HandleJump();
         HandleCrouch();
         HandleTumble();
         UpdateTumbleOrientation();
 
-          var gravAccel = Context.IsGrounded ? 0.0f : Context.ControllerSettings.Gravity; 
-      //  _rigidbody.AddForce(Vector3.down * gravAccel, ForceMode.Acceleration);
           
+     }
+
+     public override void LateUpdate()
+     {
+
+         #if UNITY_EDITOR
+            LevitationSpringForce.UpdateSpringForceSettings(settings: _springUprightSettings);
+         #endif
      }
      
      public void HandleJump()
@@ -196,7 +201,7 @@ public class PlayerGroundState : State
                     {
                         Context.IsTumbled = false;
                         
-                        returnToWalking();
+                     
                     return;
                     }
                     

@@ -68,4 +68,11 @@ public class PlayerAirState : State
 
         _rigidbody.AddForce(wishDir * accelSpeed, ForceMode.VelocityChange);
     }
+
+    public override void OnExit()
+    {
+        var rigidbody = Context.Rigidbody;
+        var linearVelocity =  rigidbody.linearVelocity;
+        rigidbody.linearVelocity = new Vector3(linearVelocity.x, 0f,  linearVelocity.z);
+    }
 }

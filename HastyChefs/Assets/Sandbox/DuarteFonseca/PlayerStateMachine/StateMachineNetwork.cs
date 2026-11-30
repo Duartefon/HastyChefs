@@ -1,6 +1,5 @@
 using System;
 using PurrNet;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Sandbox.DuarteFonseca.PlayerStateMachine
@@ -10,7 +9,6 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
         protected IState CurrentState;
         protected IState LastCurrentState;
         
-    
     
 
     
@@ -25,6 +23,10 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
             if (CurrentState == newState || !isOwner) return;
             LastCurrentState =  CurrentState;
             CurrentState = newState;
+            
+            LastCurrentState.OnExit();
+            CurrentState.OnEnter();
+            
         }
 
   
@@ -32,17 +34,18 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
         //On start, if this class gets a null error, it will stop initializing correctly classes that 
         // inherit this one, therefore I have to guard clause the first update cycle against currentState
         // Update is called once per frame
+        
+        //o update em si não esta a ser chamado e eu não percebo o porque
+
         private void Update()
         {
-            
-            Debug.Log("ESTOU A SER CHAMADO NO STATE MACHINE NETWORK");
             if(CurrentState == null) return;
             if(!isOwner ) return;
 
 
            
             CurrentState.Update();
-            
+
         }
 
         void FixedUpdate()
@@ -58,6 +61,7 @@ namespace Sandbox.DuarteFonseca.PlayerStateMachine
 
         void LateUpdate()
         {
+
             if(CurrentState == null) return;
             if(!isOwner) return;
 

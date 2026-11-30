@@ -23,6 +23,7 @@ public class PlayerStateMachine : StateMachineNetwork
     [Header("References")]
     [SerializeField] private MovementSettings _movementSettings;
     [SerializeField] private SpringForceSettings _springUprightSettings;
+    [SerializeField] private CheckGroundSettings checkSettings;
     
     [SerializeField] private GameObject camerasPrefab; // no futuro ver como ser o game manager a lidar com o spawn do player E das cameras e atribuir a camera
     [SerializeField] private LayerMask groundLayer;
@@ -77,6 +78,7 @@ public class PlayerStateMachine : StateMachineNetwork
                 crouchPivot: crouchPivot,
                 stamina:  stamina,
                  springUprightSettings: _springUprightSettings
+               
                  
                  ) },
             
@@ -125,8 +127,12 @@ public class PlayerStateMachine : StateMachineNetwork
             groundLayer: groundLayer
             );
    
+        _context.SpringForceSettings = _springUprightSettings;
+        _context.GroundCheckSettings = checkSettings;
+        
         Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
-    
+        
+        
         
         
         _context.Downed = downed;
@@ -169,7 +175,7 @@ public class PlayerStateMachine : StateMachineNetwork
         if (_context != null)
         {
             Context.ControllerSettings.UpdatePlayercontrollerSettings(movementSettings: _movementSettings);
-
+    
 
     }
         #endif
@@ -178,8 +184,7 @@ public class PlayerStateMachine : StateMachineNetwork
 
     private void OnDrawGizmos()
     {
-        if(Context == null ) return;
-       Context.DrawGizmos();
+        Context?.DrawGizmos();
     }
 
 
