@@ -1,4 +1,5 @@
 using System;
+using HastyChefs.Player.Interaction;
 using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;

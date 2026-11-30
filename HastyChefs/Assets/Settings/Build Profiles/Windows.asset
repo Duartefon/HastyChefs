@@ -20,8 +20,14 @@ MonoBehaviour:
     rid: 8485943415589568514
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/Lobby/MenuScene.unity
+    m_guid: 3e296483c619660448808ebb451dad7c
+  - m_enabled: 1
+    m_path: Assets/Sandbox/DuarteFonseca/GymScene.unity
+    m_guid: 29581a575f03a29478cc831b9f220ae9
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

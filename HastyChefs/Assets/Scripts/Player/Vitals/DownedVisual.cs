@@ -1,3 +1,4 @@
+using HastyChefs.Player.Vitals;
 using PrimeTween;
 using UnityEngine;
 
