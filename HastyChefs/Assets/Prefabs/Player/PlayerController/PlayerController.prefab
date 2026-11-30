@@ -465,6 +465,7 @@ MonoBehaviour:
   _movementSettings: {fileID: 11400000, guid: fbfd3b0d7936c215bad62c560c19d2df, type: 2}
   _springUprightSettings: {fileID: 11400000, guid: ac198a39113cda9d2902c99221792b75, type: 2}
   checkSettings: {fileID: 11400000, guid: 18e63b6832a78d4d693d78d822b3e846, type: 2}
+  headBob: {fileID: 1170826926881476077}
   playerModel: {fileID: 5651283721381117646}
   camerasPrefab: {fileID: 1129979719886897895, guid: 295e519b3061090cda2fcb95b3fb22b1, type: 3}
   groundLayer:
@@ -538,7 +539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadBob
   _enable: 1
-  _camera: {fileID: 5053426509091375278}
+  camera: {fileID: 5053426509091375278}
   _headBobSettings: {fileID: 11400000, guid: ff99008bdcc7f873bbdd405eaeaa8954, type: 2}
 --- !u!114 &3719806035956694387
 MonoBehaviour:

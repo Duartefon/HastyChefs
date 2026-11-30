@@ -15,7 +15,11 @@ MonoBehaviour:
   autoGenerate: 1
   networkOnly: 1
   poolByDefault: 0
-  folder: {fileID: 102900000, guid: 5c3c7f47ae94f8f41a1c0aa5a9f4eafa, type: 3}
+  folder: {fileID: 102900000, guid: 29581a575f03a29478cc831b9f220ae9, type: 3}
   searchAllIfNoFolder: 1
   linkedNetworkPrefabs: []
-  prefabs: []
+  prefabs:
+  - guid: 6a019499484d060b68c2593b76f592b4
+    prefab: {fileID: 3035824918589820909, guid: 6a019499484d060b68c2593b76f592b4, type: 3}
+    pooled: 0
+    warmupCount: 5
