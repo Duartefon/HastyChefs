@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a15a49eb88e4bccbb4b831d96fab1f, type: 3}
   m_Name: Steam Allocator
   m_EditorClassIdentifier: PurrNet.Lobby.Steam::PurrNet.Lobby.Steam.SteamGameAllocator
-  _gameScene: GameScene
+  _gameScene: TownScene
