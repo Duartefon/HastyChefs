@@ -1,3 +1,6 @@
+using HastyChefs.Player;
+using HastyChefs.Player.Interaction;
+using NPCs;
 using PurrNet;
 using UnityEngine;
 

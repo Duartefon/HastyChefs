@@ -1,0 +1,14 @@
+{
+    "name": "Physics",
+    "rootNamespace": "HastyChefs",
+    "references": ["GUID:12dcedaedebfe558097bd5de9934a8bb"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

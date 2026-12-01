@@ -1,0 +1,25 @@
+{
+    "name": "PlayerController",
+    "rootNamespace": "HastyChefs",
+    "references": [
+        "GUID:04e5f73b84f1da82889eafa4bfa8d74f",
+        "GUID:4307f53044263cf4b835bd812fc161a4",
+        "GUID:f10496e9d78b943308af5e7e9e4543c8",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:12dcedaedebfe558097bd5de9934a8bb",
+        "GUID:a31ee9500a752574fbb07dfbe92b1b31",
+        "GUID:af99730770624714b82b9e8c919daf84",
+        "GUID:88af80d728e3c3ef0a53d46fee6e37b5",
+        "GUID:6e20f757a1bae164fa42750dd2b27dcb",
+        "GUID:4061ef60de324121e9e4ab1e833e9d2f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
