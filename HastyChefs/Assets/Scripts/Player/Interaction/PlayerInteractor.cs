@@ -1,4 +1,5 @@
 using System;
+using HastyChefs.Player.Interaction;
 using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -84,5 +85,11 @@ public class PlayerInteractor : NetworkBehaviour
         if (distance > range + 1f) return; // lag tolerance (+1f)
 
         interactable.ServerInteract(this);
+    }
+
+    public Camera Camera
+    {
+        get => cam;
+        set => cam = value;
     }
 }
