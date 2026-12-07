@@ -2,7 +2,8 @@ using PurrNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Ezereal;
-
+using HastyChefs.Player.Interaction;
+using HastyChefs.Player.PlayerController.PlayerStateMachine;
 public class DriverSeat : NetworkBehaviour, IInteractable, IInteractionPoint
 {
     [Header("References")]
@@ -22,7 +23,7 @@ public class DriverSeat : NetworkBehaviour, IInteractable, IInteractionPoint
     [SerializeField] InputActionReference shiftDownAction;
     [SerializeField] InputActionReference exitAction;
 
-    PlayerController_P_Oceans localDriver;
+    PlayerStateMachine localDriver;
     float lastAccel, lastBrake, lastSteer, lastHandbrake;
     bool hadDriver; //server side
     bool IsOccupied => owner.HasValue;
@@ -117,9 +118,9 @@ public class DriverSeat : NetworkBehaviour, IInteractable, IInteractionPoint
         }
     }
 
-    static PlayerController_P_Oceans FindLocalPlayer()
+    static PlayerStateMachine FindLocalPlayer()
     {
-        foreach (var p in FindObjectsByType<PlayerController_P_Oceans>())
+        foreach (var p in FindObjectsByType<PlayerStateMachine>())
             if (p.isOwner) return p;
         return null;
     }

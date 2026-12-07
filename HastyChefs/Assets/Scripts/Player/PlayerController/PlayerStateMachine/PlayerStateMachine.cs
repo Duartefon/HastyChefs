@@ -18,7 +18,8 @@ namespace HastyChefs.Player.PlayerController.PlayerStateMachine
     {
         Downed,
         Ground,
-        Air
+        Air,
+        Seated
     }
 
     /// <summary>
@@ -47,6 +48,9 @@ namespace HastyChefs.Player.PlayerController.PlayerStateMachine
         [SerializeField] private Stamina stamina;
         [SerializeField] private Downed downed;
         [SerializeField] private DownedVisual _downedVisual;
+
+        private Transform _seatAnchor;
+        public bool IsSeated => _seatAnchor != null;
     
         private Camera playerCamera;
         private PlayerContext  _context;
@@ -97,6 +101,12 @@ namespace HastyChefs.Player.PlayerController.PlayerStateMachine
                 ) },
             
                 { PlayerStates.Air, new PlayerAirState(_context, _changeState) },
+
+                { PlayerStates.Seated, new PlayerSeatedState(
+                    _context,
+                    _changeState,
+                    capsuleCollider: GetComponent<CapsuleCollider>()
+                ) },
             };
 
 
@@ -185,6 +195,22 @@ namespace HastyChefs.Player.PlayerController.PlayerStateMachine
             Cursor.lockState = CursorLockMode.Locked;
             _context.Input  =  new PlayerActions(playerInput);
       
+        }
+
+        public void EnterSeat(Transform seatAnchor)
+        {
+            Debug.Log("here");
+            ((PlayerSeatedState)_states[PlayerStates.Seated]).SeatAnchor = seatAnchor;
+            OnChangeState(PlayerStates.Seated);
+        }
+
+        public void ExitSeat(Vector3 exitPosition)
+        {
+            var rb = GetComponent<Rigidbody>();
+            rb.position = exitPosition;
+            transform.position = exitPosition;
+
+            OnChangeState(PlayerStates.Ground);
         }
 
         private void Update()

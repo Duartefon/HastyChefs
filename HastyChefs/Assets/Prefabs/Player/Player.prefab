@@ -369,7 +369,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2857672636500861860}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e61c0edb0720647409b6aa9d03106ee3, type: 3}
   m_Name: 
@@ -399,15 +399,8 @@ MonoBehaviour:
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerCamera: {fileID: 3073301596584491314}
-  bodyCollider: {fileID: 6540689430334028740}
   gold: 100
   inventory: []
-  seated:
-    _value: 0
-    _ownerAuth: 0
-    _ownerOnly: 0
-    _sendIntervalInSeconds: 0
-    _initialValue: 0
 --- !u!143 &425140179573460187
 CharacterController:
   m_ObjectHideFlags: 0
@@ -606,11 +599,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Player::DownedVisual
   downed: {fileID: 0}
   body: {fileID: 0}
-  cameraTransform: {fileID: 0}
   bodyDownedPosition: {x: 0, y: 0.5, z: -1.1}
   bodyDownedEuler: {x: 90, y: 0, z: 0}
   cameraDrop: 1.4
   duration: 0.3
+  cameraTransform: {fileID: 0}
 --- !u!114 &208378397848788715
 MonoBehaviour:
   m_ObjectHideFlags: 0
