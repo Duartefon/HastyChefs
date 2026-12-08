@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66869b09091574e4c972f42f5ae2268e, type: 3}
   m_Name: NetworkPrefabsPlayerController
   m_EditorClassIdentifier: 
-  autoGenerate: 1
+  autoGenerate: 0
   networkOnly: 1
   poolByDefault: 0
   folder: {fileID: 102900000, guid: 29581a575f03a29478cc831b9f220ae9, type: 3}
@@ -21,5 +21,9 @@ MonoBehaviour:
   prefabs:
   - guid: 6a019499484d060b68c2593b76f592b4
     prefab: {fileID: 3035824918589820909, guid: 6a019499484d060b68c2593b76f592b4, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: 9c8b1a896405b584e99933fce51d5688
+    prefab: {fileID: 5508729196543395354, guid: 9c8b1a896405b584e99933fce51d5688, type: 3}
     pooled: 0
     warmupCount: 5
