@@ -1,102 +1,104 @@
 using System;
+using HastyChefs.Player.Core;
+using HastyChefs.Player.Interaction;
 using PurrNet;
 using UnityEngine;
-using HastyChefs.Player.Core;
-#if UNITY_EDITOR
 using UnityEngine.InputSystem;
-#endif
 
-public class Downed : NetworkBehaviour, IInteractable
+namespace HastyChefs.Player.Vitals
 {
-    [SerializeField] private Health health;
-    [SerializeField] private DownedConfig config;
-    [SerializeField] private SyncVar<bool> netDowned = new(false);
-
-    public bool IsDowned => netDowned.value;
-
-    public event Action<bool> Changed;
-
-    private bool listeningToHealth;
-    private bool lastRaised;
-
-    private void Awake()
+    public class Downed : NetworkBehaviour, IInteractable
     {
-        if (health == null) health = GetComponent<Health>();
-    }
+        [SerializeField] private Health health;
+        [SerializeField] private DownedConfig config;
+        [SerializeField] private SyncVar<bool> netDowned = new(false);
 
-    protected override void OnSpawned()
-    {
-        base.OnSpawned();
-        netDowned.onChanged += Raise;
+        public bool IsDowned => netDowned.value;
 
-        if (isServer && !listeningToHealth)
+        public event Action<bool> Changed;
+
+        private bool listeningToHealth;
+        private bool lastRaised;
+
+        private void Awake()
         {
-            health.Died += OnDied;
-            listeningToHealth = true;
+            if (health == null) health = GetComponent<Health>();
         }
 
-        Raise(netDowned.value);
-    }
-
-    protected override void OnDespawned()
-    {
-        base.OnDespawned();
-        netDowned.onChanged -= Raise;
-        if (listeningToHealth)
+        protected override void OnSpawned()
         {
-            health.Died -= OnDied;
-            listeningToHealth = false;
+            base.OnSpawned();
+            netDowned.onChanged += Raise;
+
+            if (isServer && !listeningToHealth)
+            {
+                health.Died += OnDied;
+                listeningToHealth = true;
+            }
+
+            Raise(netDowned.value);
         }
-    }
 
-    // ---------- Server ----------
-    private void OnDied()
-    {
-        if (!isServer || IsDowned) return;
-        netDowned.value = true;
-        Raise(true);
-    }
+        protected override void OnDespawned()
+        {
+            base.OnDespawned();
+            netDowned.onChanged -= Raise;
+            if (listeningToHealth)
+            {
+                health.Died -= OnDied;
+                listeningToHealth = false;
+            }
+        }
 
-    public void ServerRevive()
-    {
-        if (!isServer || !IsDowned) return;
-        netDowned.value = false;
-        health.Heal(ReviveRules.RevivedHealth(health.Vital.Max, config.reviveHealthFraction));
-        Raise(false);
-    }
+        // ---------- Server ----------
+        private void OnDied()
+        {
+            if (!isServer || IsDowned) return;
+            netDowned.value = true;
+            Raise(true);
+        }
 
-    // ---------- Everyone ----------
-    private void Raise(bool value)
-    {
-        if (value == lastRaised) return;
-        lastRaised = value;
-        Changed?.Invoke(value);
-    }
+        public void ServerRevive()
+        {
+            if (!isServer || !IsDowned) return;
+            netDowned.value = false;
+            health.Heal(ReviveRules.RevivedHealth(health.Vital.Max, config.reviveHealthFraction));
+            Raise(false);
+        }
+
+        // ---------- Everyone ----------
+        private void Raise(bool value)
+        {
+            if (value == lastRaised) return;
+            lastRaised = value;
+            Changed?.Invoke(value);
+        }
 
 
-    public string Prompt => "Hold E to revive";
+        public string Prompt => "Hold E to revive";
 
-    public bool CanInteract(PlayerInteractor who)
-    {
-        if (who == null) return false;
-        var reviver = who.GetComponent<Downed>();
-        return ReviveRules.CanRevive(
-            targetIsDowned: IsDowned,
-            reviverIsDowned: reviver != null && reviver.IsDowned,
-            isSamePlayer: who.gameObject == gameObject);
-    }
+        public bool CanInteract(PlayerInteractor who)
+        {
+            if (who == null) return false;
+            var reviver = who.GetComponent<Downed>();
+            return ReviveRules.CanRevive(
+                targetIsDowned: IsDowned,
+                reviverIsDowned: reviver != null && reviver.IsDowned,
+                isSamePlayer: who.gameObject == gameObject);
+        }
 
-    public void ServerInteract(PlayerInteractor who) => ServerRevive();
+        public void ServerInteract(PlayerInteractor who) => ServerRevive();
 
 #if UNITY_EDITOR //Temporary, just to test if the revive works 
-    private void Update()
-    {
-        if (!isOwner) return;
-        var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.jKey.wasPressedThisFrame)
-            DebugReviveServerRpc();
-    }
+        private void Update()
+        {
+            if (!isOwner) return;
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.jKey.wasPressedThisFrame)
+                DebugReviveServerRpc();
+        }
 
-    [ServerRpc] private void DebugReviveServerRpc() => ServerRevive();
+        [ServerRpc] private void DebugReviveServerRpc() => ServerRevive();
 #endif
+    }
 }
