@@ -2496,8 +2496,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920492357214142347}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4490654, y: 0.48605448, z: -0.32249206, w: 0.6768236}
-  m_LocalPosition: {x: -0.4499998, y: -4.3305874, z: 14.475755}
+  m_LocalRotation: {x: 0.49394277, y: 0.39502028, z: -0.2685581, w: 0.72653705}
+  m_LocalPosition: {x: -0.45, y: -4.3305874, z: 14.475755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2580,7 +2580,7 @@ MonoBehaviour:
   ReferenceFrame: 2
   RecenterTarget: 0
   PanAxis:
-    Value: 71.367325
+    Value: 57.06611
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -2590,7 +2590,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   TiltAxis:
-    Value: 67.127716
+    Value: 68.42036
     Center: 0
     Range: {x: -70, y: 70}
     Wrap: 0
@@ -3084,7 +3084,7 @@ Transform:
   m_GameObject: {fileID: 2305453469524639500}
   serializedVersion: 2
   m_LocalRotation: {x: 0.084719226, y: 0.12404019, z: -0.010629802, w: 0.98859686}
-  m_LocalPosition: {x: -1.4200001, y: -5.170587, z: 14.805755}
+  m_LocalPosition: {x: -1.42, y: -5.170587, z: 14.805755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3578,6 +3578,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2190837854687154432}
   - component: {fileID: 4451795180840118949}
+  - component: {fileID: 6909687068562588380}
   m_Layer: 3
   m_Name: Electric Truck
   m_TagString: Untagged
@@ -3636,6 +3637,40 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6909687068562588380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2704453379113076820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817fe5016bd0a2a49a95b6eb338bb132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkTransform
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  _syncPosition: 1
+  _syncRotation: 1
+  _syncScale: 1
+  _syncParent: 1
+  _interpolateSettings: 7
+  _minBufferSize: 1
+  _maxBufferSize: 2
+  _characterControllerPatch: 0
+  _ownerAuth: 1
+  _interpolationTiming: 0
+  _adaptiveSynchronization: 2
 --- !u!1 &2847325370431140318
 GameObject:
   m_ObjectHideFlags: 0
@@ -4115,8 +4150,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3151794262272190415}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.044432927, y: 0.93770003, z: -0.13066897, w: 0.3188573}
-  m_LocalPosition: {x: -3.9330463, y: -2.556833, z: 19.420233}
+  m_LocalRotation: {x: 0.1709968, y: 0.15562464, z: -0.027363302, w: 0.97251856}
+  m_LocalPosition: {x: -1.9531343, y: -2.1193564, z: 8.359333}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4199,7 +4234,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 142.43962
+    Value: 18.183046
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -4209,7 +4244,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 21.824396
+    Value: 25.76681
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -6029,8 +6064,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4589431982455042037}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.049606726, y: 0.93545365, z: -0.14588413, w: 0.31809348}
-  m_LocalPosition: {x: -5.6590595, y: -1.422955, z: 21.664717}
+  m_LocalRotation: {x: 0.18649092, y: 0.15516827, z: -0.029842703, w: 0.96966666}
+  m_LocalPosition: {x: -2.8102653, y: -0.7934928, z: 5.749752}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6113,7 +6148,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 142.43962
+    Value: 18.183046
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -6123,7 +6158,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 21.824396
+    Value: 25.76681
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -6434,7 +6469,7 @@ Transform:
   m_GameObject: {fileID: 4757804700163557459}
   serializedVersion: 2
   m_LocalRotation: {x: 0.049955606, y: -0, z: -0, w: 0.99875146}
-  m_LocalPosition: {x: 0, y: -3.2527144, z: 8.501091}
+  m_LocalPosition: {x: 0, y: -3.2527144, z: 8.50109}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8776,8 +8811,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7205710107280986721}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4027916, y: 0.57389164, z: -0.38528398, w: 0.59996974}
-  m_LocalPosition: {x: -0.4499998, y: -4.3305874, z: 14.475755}
+  m_LocalRotation: {x: 0.17099679, y: 0.15562463, z: -0.027363297, w: 0.97251856}
+  m_LocalPosition: {x: -1.9531343, y: -2.1193564, z: 8.359333}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8814,9 +8849,9 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.3
   far clip plane: 1000
-  field of view: 75
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
